@@ -85,9 +85,8 @@ N_PROBE_POINTS = 480
 # definition (probe radius 1.4 A) -- the same geometric definition as the
 # Shrake-Rupley implementation used here.
 #
-# VERIFIED 2026-08-02 directly against the published Table 1 (PLOS manuscript
-# XML). These are the values the authors recommend for computing relative
-# solvent accessibility.
+# The values follow Table 1 of the published paper and are those the authors
+# recommend for computing relative solvent accessibility.
 REFERENCE_SASA = {
     "A": 129.0, "R": 274.0, "N": 195.0, "D": 193.0, "C": 167.0,
     "Q": 225.0, "E": 223.0, "G": 104.0, "H": 224.0, "I": 197.0,

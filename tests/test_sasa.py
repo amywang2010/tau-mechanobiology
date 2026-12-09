@@ -40,8 +40,8 @@ def test_self_not_occluding_own_probe_points():
     those boundary points into false self-occlusion. For a FULLY exposed atom
     this under-estimated SASA by ~10% (89.4% -> 99.4%); for partially buried
     atoms the relative error is much larger (a ~30%-exposed residue is roughly
-    halved), which is why the APR rASA doubled after the fix (audit
-    2026-08-15). Here atom 0 has a neighbor at 6.3 A — inside the 6.4 A query
+    halved), which is why the APR rASA doubled once the fix was applied.
+    Here atom 0 has a neighbor at 6.3 A — inside the 6.4 A query
     radius so the neighbor-occlusion path runs, but with only ~0.6% genuine
     occlusion — so its SASA must stay above 95% of the full sphere area (the
     buggy code gave 89.4%).

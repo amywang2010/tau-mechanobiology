@@ -16,7 +16,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Agent tooling
+# Local tooling
 .agents/
 
 # Stray local archives (the tracked data/*.tar.gz is handled by .gitattributes/LFS)
@@ -24,7 +24,7 @@ Thumbs.db
 *.7z
 *.rar
 
-# Local working material (development diagnostics, phase notes, superseded drafts)
+# Local scratch space, not part of the study
 internal/
 
 # Build products
@@ -38,7 +38,5 @@ manuscript/build/
 PED Files.zip
 PED Files.code-workspace
 
-# Mentor review package and local LaTeX sources (derived bundles, not part of
-# the reproducibility record)
-mentor_package/
+# Local LaTeX sources and derived bundles (not part of the record)
 manuscript/

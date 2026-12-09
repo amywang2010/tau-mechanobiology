@@ -1,9 +1,9 @@
 """Fast, streaming PDB parser for multi-model conformational ensembles.
 
 The three PED ensembles used in this project are distributed as nested gzip
-tarballs (outer tar.gz -> inner tar.gz -> PDB file). Rather than extracting
-hundreds of MB to disk, the pipeline streams the PDB directly from the
-compressed archive. This module provides:
+tarballs (outer tar.gz -> inner tar.gz -> PDB file). The pipeline streams the
+PDB directly from the compressed archive, with no extraction to disk. This
+module provides:
 
   * ``open_ensemble_pdb(...)``  - context manager yielding a text stream of the
     PDB file inside the nested archives (no disk extraction).

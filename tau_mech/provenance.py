@@ -47,8 +47,8 @@ CITATIONS = {
                      "of residues in proteins', PLoS ONE 2013, 8(11):e80635; "
                      "doi:10.1371/journal.pone.0080635. Used: Table 1 THEORETICAL "
                      "scale, ALLOWED Ramachandran region (Gly-X-Gly tripeptides, "
-                     "Lee-Richards/DSSP definition, probe 1.4 A); values verified "
-                     "against the published table 2026-08-02.",
+                     "Lee-Richards/DSSP definition, probe 1.4 A), verified against the "
+                     "published table.",
     "hydrophobicity": "Kyte J., Doolittle R.F., 'A simple method for displaying "
                       "the hydropathic character of a protein', J. Mol. Biol. "
                       "1982, 157:105-132",

@@ -116,15 +116,12 @@ class SPHParams:
     sigma_surf: float = 1.0         # CONTINUUM SURFACE FORCE (CSF) surface
                                     # tension coefficient (Brackbill 1992 /
                                     # Adami 2010): F_s = sigma * kappa * grad(c)
-    # Model history (2026-08-05): the Tartakovsky-Meakin pair attraction was
-    # abandoned after the CLUMPING discovery - the TM force is proportional
-    # to W(r), which is nearly flat at small r, so it provides no short-range
-    # barrier and particles collapsed into clumps (NN ~ 0.14 vs spacing 0.5;
-    # 75% clumped), silently turning the "droplet" into a granular solid and
-    # producing an artifact surface tension (anti-Laplace dP ~ R). The CSF
-    # model decouples sigma from the pair forces: sigma is a direct parameter
-    # and the Laplace law dP = sigma/R becomes a VERIFICATION, not a
-    # calibration. (Full audit trail in docs/PHASES_2_5_REPORT.md.)
+    # A pairwise attraction proportional to W(r) does not serve here: W(r) is
+    # nearly flat at small r, so the force provides no short-range barrier and
+    # particles clump (nearest neighbour ~0.14 against a lattice spacing of
+    # 0.5). The phase then behaves as a granular solid and the measured dP
+    # falls with R. The CSF model removes that coupling: sigma enters as a
+    # direct parameter and the Laplace law dP = sigma/R tests the solver.
     r_rep: float = 0.45             # repulsion cutoff (units of h): set BELOW
                                     # the lattice spacing (0.5h) so the
                                     # mixed-only immiscibility barrier acts as
@@ -136,7 +133,7 @@ class SPHParams:
                                     # (NN < 0.35 for ~23% of the droplet) and
                                     # suppressing the CSF Laplace signal;
                                     # 0.45h with a steep ramp gives 0%
-                                    # clumping (audit: docs/PHASES_2_5_REPORT.md)
+                                    # clumping at the first-neighbour distance
     switch_delta: float = 0.05      # smooth-switch half-width (units of h)
                                     # for the repulsion ramp
     r_att: float = 1.0              # attraction cutoff (units of h)
@@ -167,8 +164,7 @@ class SPHParams:
                                     # Cummins & Rudman 1999) makes grad/div
                                     # well-defined; combined with the
                                     # renormalized divergence (Adami 2010) it
-                                    # recovers kappa ~ +1/R at the interface
-                                    # (audit trail: docs/PHASES_2_5_REPORT.md).
+                                    # recovers kappa ~ +1/R at the interface.
 
 
 def hexagonal_pack(x0, y0, x1, y1, spacing) -> np.ndarray:
@@ -214,8 +210,8 @@ def build_pairs(pos: np.ndarray, h: float,
     sees x=0 and x=Lx as 24 units apart), producing a ~20% density deficit
     and a large spurious pressure transient there that propagates to the
     droplet. That transient is the root cause of the sigma-independent
-    "droplet shape oscillation" (it persisted with ALL surface forces off -
-    scripts/diag_classify_osc.py, 2026-08-11).
+    "droplet shape oscillation", which persists with every surface force
+    switched off.
 
     With ``x_period`` set, the neighbour search uses a periodic cKDTree and
     the pair displacement vector is wrapped to the minimum image in x, so the
@@ -250,8 +246,8 @@ def compute_density(state: SPHState, params: SPHParams, pairs, d) -> None:
     #   rho_i = sum_j m_j W_ij / sum_j (m_j/rho_j) W_ij
     # The raw mass-sum has a lattice-scale E0 imprint (hex-lattice shells)
     # which the stiff EOS (gamma=7) amplifies into pressure swings of +/-2.5
-    # that buried the Laplace signal (see docs/PHASES_2_5_REPORT.md, Phase 3
-    # failures: anti-Laplace dP). The correction divides by the same-hold
+    # that buried the Laplace signal and inverted its sign. The correction
+    # divides by the same-hold
     # kernel-sum, canceling the imprint. Standard SPH practice (Shepard
     # filter / density renormalization).
     if params.shepard > 0:
@@ -307,9 +303,8 @@ def compute_acceleration(state: SPHState, params: SPHParams, pairs, d, e) -> np.
     #             * (r_ij . grad W_ij) / (r_ij^2 + eta^2)
     # with v_ij = v_i - v_j. Here r_ij . grad W_ij = d * dw (grad W = dw * e,
     # r_ij = d * e), so (r_ij . grad W)/(r_ij^2) -> dw/d. The (mu_i + mu_j)
-    # is the FULL sum, NOT the average: a 0.5 factor under-delivers the
-    # viscosity by 2x (measured nu_eff/nu = 0.433 vs 0.866 after the fix,
-    # scripts/diag_viscosity.py, 2026-08-10).
+    # is the sum over both phases: a 0.5 factor halves the delivered
+    # viscosity (measured nu_eff/nu = 0.433 against 0.866 with the sum).
     mu = np.where(phase == 1, params.mu_droplet, params.mu_solvent)
     muij = mu[i] + mu[j]
     f += (mj[:, None] * (muij / (rho_raw[i] * rho_raw[j]))[:, None]
@@ -330,7 +325,7 @@ def compute_acceleration(state: SPHState, params: SPHParams, pairs, d, e) -> np.
     # repulsion -> attraction transition across [r_rep-delta, r_rep+delta].
     # The sharp switch at r_rep caused particles to rattle at the force
     # discontinuity (vmax spikes, noisy pressure); a cosine ramp makes the
-    # force continuous (documented in docs/PHASES_2_5_REPORT.md, Phase 3).
+    # force continuous.
     if params.A_surf > 0 or params.B_surf > 0:
         same = (phase[i] == 1) & (phase[j] == 1)          # droplet-droplet
         mixed = ((phase[i] == 1) & (phase[j] == 0)) | ((phase[i] == 0) & (phase[j] == 1))
@@ -350,7 +345,7 @@ def compute_acceleration(state: SPHState, params: SPHParams, pairs, d, e) -> np.
             # CSF is the surface tension) a same-phase repulsion rarefies the
             # droplet interior (measured dP(0) = -0.54 at sigma=0, droplet
             # rho 0.995 < solvent 1.000), which would corrupt the Laplace
-            # reference pressure (see docs/PHASES_2_5_REPORT.md, CSF audit).
+            # reference pressure.
             f[mixed] += (params.A_surf * mj[mixed, None] * we[mixed]
                          * rep_w[mixed, None])
         if params.B_surf > 0:
@@ -397,15 +392,14 @@ def color_field_curvature(state: SPHState, params: SPHParams,
     """Smoothed color field, its gradient, and the renormalized curvature.
 
     Single source of truth for the CSF interface operators: both
-    :func:`compute_surface_force` and the audit diagnostic
-    (scripts/diag_csf_symmetry.py) use THIS function, so the audit can never
-    silently diverge from the solver.
+    :func:`compute_surface_force` and the symmetry tests call this function,
+    so the checked stencil is the stencil the solver uses.
 
     Returns (kappa, grad, nhat).
 
-    The divergence stencils below are SYMMETRIC field evaluations (fixed
-    2026-09-02; audit scripts/diag_csf_symmetry.py): like the gradient, the
-    divergence of a FIELD accumulates on BOTH endpoints of every pair, each
+    The divergence stencils below are symmetric field evaluations: like the
+    gradient, the divergence of a field accumulates on both endpoints of every
+    pair, each
     with its own volume. The original one-sided accumulation (bincount over
     the first pair endpoint only) saw query_pairs' (min, max) ordering and
     gave every particle a curvature stencil containing only its
@@ -434,8 +428,8 @@ def color_field_curvature(state: SPHState, params: SPHParams,
     # (a gradient is a FIELD evaluation - both endpoints accumulate the SAME
     # sign with their own volumes; the anti-symmetric +f/-f pattern used for
     # pairwise FORCES is wrong here. It flipped the normal at the outer rim
-    # (n_hat.r_hat = +0.30 instead of -1) which corrupted kappa and EXPANDED
-    # the droplet - caught by scripts/diag_csf_norm.py, 2026-08-05.)
+    # (n_hat.r_hat = +0.30 instead of -1), which corrupted kappa and expanded
+    # the droplet.)
     dc_i = (c[j] - c[i]) * vol[j] * dw      # weight for particle i
     dc_j = (c[j] - c[i]) * vol[i] * dw      # weight for particle j
     idx = np.concatenate([i, j])
@@ -473,15 +467,14 @@ def compute_surface_force(state: SPHState, params: SPHParams,
     sigma is a DIRECT parameter; the Laplace law dP = sigma/R is a
     VERIFICATION (see validate_laplace), not a calibration.
 
-    Sign convention (verified empirically, 2026-08-05): with c = 1 inside
+    Sign convention: with c = 1 inside
     the droplet, grad(c_tilde) points INWARD at the interface and kappa =
     +1/R for a circle, so +sigma*kappa*grad(c_tilde) points inward (surface
     tension pulls the interface toward its center of curvature) and the
-    hydrostatic jump is dP = +sigma/R. Two failures were caught by
-    scripts/diag_csf_sign.py and scripts/diag_csf_field.py: (1) an opposite
-    prefactor sign, and (2) a truncated raw-color divergence stencil that
-    gave kappa < 0 on the droplet rim and EXPANDED the droplet even with the
-    correct prefactor. Both are documented in docs/PHASES_2_5_REPORT.md.
+    hydrostatic jump is dP = +sigma/R. Two errors break this convention: an
+    opposite prefactor sign, and a truncated raw-color divergence stencil
+    that gives kappa < 0 on the droplet rim and expands the droplet even with
+    the correct prefactor.
     """
     n = state.n
     acc = np.zeros((n, 2))
@@ -505,7 +498,7 @@ def step(state: SPHState, params: SPHParams, dt: float) -> None:
     # pressure force. Evaluating it only in a1 halves its time weight, so the
     # equilibrium condition becomes grad P = 0.5 * F_CSF and the measured
     # Laplace jump is 0.5 * sigma/R instead of sigma/R (root cause of the
-    # sigma_eff ~ 0.46-0.52 sigma_input under-delivery; audit 2026-08-14).
+    # sigma_eff ~ 0.46-0.52 sigma_input under-delivery).
     a0 = a0 + compute_surface_force(state, params, pairs, d, e)
     state.vel = state.vel + 0.5 * dt * a0
     state.pos = state.pos + dt * state.vel
@@ -553,10 +546,10 @@ def _wrap_x(state: SPHState) -> None:
     """Fold x into the periodic interval [x0, x1).
 
     Uses a modulo fold (robust to multi-period drift and to floating-point
-    noise at the seam) rather than a single +/-L shift. The old
+    noise at the seam) instead of a single +/-L shift. The old
     ``pos < x0 -> pos + L`` test wrapped a particle sitting at x0 - 1e-18
     (pure rounding error at the seam) all the way to x1, which the periodic
-    cKDTree then rejected as out of range (2026-08-11).
+    cKDTree then rejected as out of range.
     """
     x0, x1 = state.domain[0], state.domain[2]
     L = x1 - x0
@@ -675,21 +668,20 @@ def droplet_deformation(state: SPHState) -> Dict:
 def _binned_profile(y, ux, n_bins: int):
     """Fixed-width y-binning over the DATA range with particle-mean coords.
 
-    A first version of this measurement binned by lattice rows; long sheared
-    runs disprove that premise (particles shuffle between rows by up to
-    ~0.45*dy over 3 viscous times - shear-induced diffusion - vacating rows
-    and breaking the row assignment). This version makes no lattice
+    Lattice-row binning does not survive shear-induced diffusion, which
+    shuffles particles between rows by up to ~0.45*dy over three viscous times
+    and breaks the row assignment. The measurement makes no lattice
     assumption:
 
-    * bin edges span [min(y), max(y)] so EVERY particle is classified (the
-      fixed-domain digitize scheme silently dropped the y ~ -1e-16 row into
-      index -1); the implementation invariant counts.sum() == N is asserted;
+    * bin edges span [min(y), max(y)], so every particle is classified. A
+      fixed-domain digitize scheme drops the y ~ -1e-16 row into index -1.
+      The implementation invariant counts.sum() == N is asserted.
     * each occupied bin's coordinates are the particle-mean y and u. For a
-      linear u(y) these satisfy mean(u) = a*mean(y) + b EXACTLY, so the OLS
+      linear u(y) these satisfy mean(u) = a*mean(y) + b exactly, so the OLS
       fit recovers (a, b) independent of the density weighting;
-    * empty bins are REPORTED (n_empty) and excluded from the fit - near-wall
-      banding at early times is real density structure, not corruption, and a
-      hard error would conflate the two. Profile-coverage health is judged
+    * empty bins are reported (n_empty) and excluded from the fit. Near-wall
+      banding at early times is real density structure, and a hard error would
+      conflate the two. Profile-coverage health is judged
       from the reported counts, and the headline fit is verified invariant
       to the bin count (slope_bin_spread in the validation record).
 
@@ -873,7 +865,7 @@ def _laplace_masks(state, R, h):
     2h kernel): inside it the color field c~ is between 0 and 1 and the
     pressure is partway up the Laplace jump (p follows c~: p = p_out + sigma*
     kappa*c~). The measurement must therefore sample the c~=1 interior
-    (r < R - 3h) and the c~=0 far solvent (r > R + 3h), NOT the band.
+    (r < R - 3h) and the c~=0 far solvent (r > R + 3h), both clear of the band.
     At R <= 3h the band covers the whole droplet (no c~=1 interior exists)
     and the radii are unusable - the calibration uses R = 5, 6, 7.
     """
@@ -895,19 +887,17 @@ def validate_laplace(params: SPHParams, n_steps: int = 4500, dt: float = 0.008,
     The hydrostatic pressure jump develops over the capillary relaxation time
     t_char = mu*R/sigma_eff, so the droplet phase must run well past t_char.
     With the study viscosity (damp_mu = 0.5, t_char ~ R units) and
-    n_steps = 4500 (36 time units) every radius covers >= 5x t_char. The
-    earlier choice damp_mu = 5 was COUNTERPRODUCTIVE: it slowed the viscous
-    relaxation (t_char ~ 50-60 units) so the runs were trapped at ~0.3-0.4x
-    t_char and under-measured dP with an R-dependent bias (measured sigma_eff
-    ratio 1.16 across R=5/6 matched the t/t_char ratio 1.2 - documented in
-    docs/PHASES_2_5_REPORT.md). Pressure is averaged over the final half of the
+    n_steps = 4500 (36 time units) every radius covers >= 5x t_char.     The
+    choice damp_mu = 5 is counterproductive: it slows the viscous relaxation
+    (t_char ~ 50-60 units), so the runs sit at ~0.3-0.4x t_char and
+    under-measure dP with an R-dependent bias (a measured sigma_eff ratio of
+    1.16 across R=5/6 matches the t/t_char ratio of 1.2). Pressure is averaged over the final half of the
     trajectory (sampled every 50 steps) to cancel residual surface-mode
     oscillation.
 
     Radii 5/6/7 are required for the CSF model: the color-transition band is
     ~2.5-3h wide, and at R <= 3h the band spans the whole droplet so no c~=1
-    interior exists (see :func:`_laplace_masks`; the R=2 and R=3 failures
-    are documented in docs/PHASES_2_5_REPORT.md).
+    interior exists (see :func:`_laplace_masks`).
     """
     p = replace(params, mu_droplet=damp_mu)
     out = {}
@@ -924,7 +914,7 @@ def validate_laplace(params: SPHParams, n_steps: int = 4500, dt: float = 0.008,
         # sample only after the surface-mode oscillation decays; the decay
         # time scales with the capillary time t_char = mu*R/sigma_eff (a
         # fixed 0.5*n_steps polluted the average with the early oscillation
-        # at large R - audit: docs/PHASES_2_5_REPORT.md)
+        # at large R)
         t_char = p.mu_droplet * R / max(params.sigma_surf, 1e-9)
         sample_from = int(max(0.6 * n_steps, 4.0 * t_char / dt))
         for s in range(n_steps):
@@ -960,9 +950,8 @@ def measure_shear_rate(state: SPHState, params: SPHParams,
     Uses solvent particles in a vertical window around the droplet COM but
     OUTSIDE its x-shadow (|x - x_com| > x_margin), so the droplet's own
     perturbation of the velocity field is excluded. This is the quantity the
-    droplet actually experiences; it is measured rather than assumed, so the
-    analysis is robust to (a) the Couette flow development transient and
-    (b) finite wall slip (both documented in docs/PHASES_2_5_REPORT.md).
+    droplet experiences, measured from the field, so the analysis is robust to
+    the Couette flow development transient and to finite wall slip.
     """
     m = ((state.phase == 0)
          & (np.abs(state.pos[:, 0] - com[0]) > x_margin)
@@ -985,13 +974,12 @@ def droplet_shear_sweep(params: SPHParams, shear_rates: Sequence = None,
                         sigma: Optional[float] = None) -> List[Dict]:
     """Droplet-in-shear sweep with MEASURED local shear rate.
 
-    Design (rewritten 2026-08-10 after a design audit, see
-    docs/PHASES_2_5_REPORT.md):
+    Design:
 
     * The Couette flow in a finite cell develops over t_flow = H_wall^2/nu,
       which is far longer than any feasible run at the study viscosity; the
-      nominal wall speed therefore does NOT equal the shear rate at the
-      droplet during the run. The sweep MEASURES the local shear rate
+      nominal wall speed differs from the shear rate at the droplet during the
+      run. The sweep measures the local shear rate
       gamma_dot(t) from the solvent velocity field at every trace sample
       (see :func:`measure_shear_rate`) and reports Ca(t) built on it.
     * The droplet deformation relaxes over the capillary time
@@ -1002,10 +990,9 @@ def droplet_shear_sweep(params: SPHParams, shear_rates: Sequence = None,
       trace (fit R^2 reported per case).
     * Ca is the physically meaningful quantity: Ca = mu_d*gamma_dot*R/sigma
       with the measured gamma_dot and the Laplace-verified sigma_eff.
-      Dimensional mapping: a Tau condensate of R ~ 1 um, mu_d ~ 1e2 Pa s,
-      sigma ~ 1e-4 N/m under CSF/perivascular shear stresses tau ~ 0.1-1 Pa
-      has Ca ~ 1e-3..1e-2; the sweep covers Ca ~ 0.05-10 and the
-      physiological point is reported via the analytic Taylor (1934) limit.
+      Dimensional mapping: a condensate of radius 1 um, viscosity 1e2 Pa s and
+      interfacial tension 1e-4 N/m under perivascular shear stresses of
+      0.1-1 Pa has Ca ~ 1e-3..1e-2, a range the sweep spans.
     """
     os.makedirs(out_dir, exist_ok=True)
     if sigma is None:

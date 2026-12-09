@@ -1,12 +1,12 @@
 """Unit tests for the Couette profile measurement (data-range binning).
 
-Regression history (2026-09-02): (1) fixed-domain digitize binning silently
-dropped the y ~ -1e-16 bottom fluid row into index -1; (2) a lattice-row
-binning attempt was disproved by shear-induced row shuffling (~0.45*dy over
-3 viscous times). The shipping measurement bins over the DATA range with
-particle-mean bin coordinates - every particle counted, no lattice or
-bin-alignment assumption - reports empty bins instead of failing on real
-near-wall banding, and asserts the particle-conservation invariant.
+Two pitfalls are excluded. Fixed-domain digitize binning drops the bottom
+fluid row (y ~ -1e-16) into index -1, and lattice-row binning fails under
+shear-induced row shuffling (~0.45*dy over three viscous times). The
+measurement bins over the data range with particle-mean bin coordinates, so
+every particle is counted with no lattice or bin-alignment assumption. It
+reports empty bins, which are real near-wall density structure at early
+times, and asserts the particle-conservation invariant.
 """
 import numpy as np
 import pytest

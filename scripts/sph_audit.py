@@ -149,14 +149,13 @@ def _config_fingerprint(params, steps, dt, every, radius, eq_steps):
 def run_zero_shear(name: str, params: SPHParams, steps: int, dt: float,
                    every: int, radius: float = 3.0, eq_steps: int = 0,
                    budget_seconds: float = None):
-    """Run (or resume) the zero-shear control; persist state at checkpoints.
+    """Run (or resume) the zero-shear control, persisting state at checkpoints.
 
-    Checkpoint/resume (2026-09-02): background children of the tool wrapper
-    are reaped nondeterministically on this machine, so long controls run as
-    foreground chunks. Full particle state + trace are persisted to
-    state_zero_shear_<name>.npz / zero_shear_<name>.json; a resumed chunk
-    continues EXACTLY where the previous one stopped (config fingerprint
-    guards against resuming into a changed configuration).
+    A long control can run as several foreground chunks. Full particle state
+    and trace are persisted to state_zero_shear_<name>.npz and
+    zero_shear_<name>.json. A resumed chunk continues where the previous one
+    stopped, and a config fingerprint guards against resuming into a changed
+    configuration.
     """
     domain = (0.0, 0.0, 24.0, 16.0)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -245,8 +244,7 @@ def _write(out_path, name, params, steps, dt, every, radius, trace, eq_steps=0):
         "trace_every": every,
         "trace": trace,
         "gate": evaluate_gate(trace),
-        "gate_criteria_version": "2026-09-02 (pre-registered before the "
-                                  "post-fix full-duration run)",
+        "gate_criteria_version": "v1 (declared before the full-duration run)",
     }
     out_path.write_text(json.dumps(result, indent=2))
     return result
@@ -272,9 +270,9 @@ def csf_symmetry_audit():
                                           * surface_force[free]).sum(axis=0)).tolist(),
         "pressure_force_sum_mass_weighted": ((state.mass[free, None]
                                                * pressure_force[free]).sum(axis=0)).tolist(),
-        "note": "both are INTERNAL interactions; mass-weighted sums must "
-                "vanish to discretization error (see "
-                "scripts/diag_csf_symmetry.py for the operator-level audit)",
+        "note": "both are internal interactions, so the mass-weighted sums "
+                "vanish to discretisation error (tests/test_csf_symmetry.py "
+                "covers the operator level)",
     }
 
 

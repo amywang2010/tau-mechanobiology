@@ -97,8 +97,8 @@ def compute_sasa(
         # atoms -- a residue that is only ~30% exposed loses a fixed ~22% of
         # its points, so its SASA is roughly halved. That is why the
         # aggregation-prone-region rASA roughly doubled (0.286 -> 0.547) after
-        # this fix; verified against an independent brute-force reference
-        # (audit 2026-08-15: NEW == BRUTE, 0/3217 atoms differ). Excluding
+        # this fix, and all 3,217 atoms agree with an independent brute-force
+        # reference. Excluding
         # self removes the bug while keeping the correct strict-`<` boundary
         # convention for genuine neighbors.
         nbr = tree.query_ball_point(coords[i], r=sphere_radii[i] + max_sphere)

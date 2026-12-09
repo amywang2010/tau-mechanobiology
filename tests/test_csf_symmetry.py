@@ -1,11 +1,10 @@
-"""Regression tests for the CSF interface operators (2026-09-02 fix).
+"""Regression tests for the CSF interface operators.
 
-The original divergence accumulation was one-sided (only the first pair
-endpoint received the term), producing a label-dependent, non-conservative
-curvature field: NOT permutation-invariant (kappa moved by up to 1.5 under a
-pure relabeling), azimuthally biased on a circle, and with a net internal
-surface force of 10.8% of its own magnitude. These tests lock in the
-symmetric form.
+A one-sided divergence accumulation, in which only the first pair endpoint
+receives the term, gives a label-dependent and non-conservative curvature
+field: kappa moves by up to 1.5 under a pure relabeling, the field is
+azimuthally biased on a circle, and the net internal surface force reaches
+10.8% of its own magnitude. These tests fix the symmetric form.
 """
 import numpy as np
 import pytest

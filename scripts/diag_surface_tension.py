@@ -97,9 +97,9 @@ def main() -> None:
     print(f"sigma_surf={p.sigma_surf}  A_surf={p.A_surf} (mixed-only)  "
           f"B_surf={p.B_surf}  mu_droplet={p.mu_droplet}")
     rows = []
-    # radii 5/6/7: the CSF color-transition band is ~2.5h wide; at R <= 3h
-    # the band spans the whole droplet so no c~=1 interior exists and pin is
-    # meaningless (the R=3 radial profile is in docs/PHASES_2_5_REPORT.md)
+    # radii 5/6/7: the CSF color-transition band is ~2.5h wide. At R <= 3h
+    # the band spans the whole droplet, so no c~=1 interior exists and pin is
+    # undefined.
     for R in (5.0, 6.0, 7.0):
         t0 = time.time()
         r = measure_dP(p, R, n_eq=args.n_eq)

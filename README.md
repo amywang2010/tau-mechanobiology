@@ -24,7 +24,7 @@ deformation. Three parts, each computed from deposited or simulated data:
    solver measures how a viscous droplet deforms under shear in a Couette
    channel. Interpolating between converged plateaus places $D = 0.5$ at
    $Ca_s = 0.037$, which is 5.7 Pa for a micrometre-scale droplet at the
-   measured interfacial tension.
+   measured interfacial tension, and higher for any less compliant geometry.
 
 The mutation panel compares matched residues in wild-type and mutant K18
 conformations built in place, which isolates the static packing effect of
@@ -64,9 +64,10 @@ python -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt       # POSIX
 ```
 
-The analyses run on Python 3.15 with the versions pinned in
-`requirements.lock`. Only the five direct dependencies in `requirements.txt`
-are required, and the test suite runs without the PED archives.
+The reported runs used Python 3.15 with the versions pinned in
+`requirements.lock`, and continuous integration exercises Python 3.13. Only the
+five direct dependencies in `requirements.txt` are required, and the test suite
+runs without the PED archives.
 
 ## Reproduce
 
@@ -90,7 +91,6 @@ python scripts/mutation_sasa_validation.py --n-models 75
 
 # 5. droplet validation and shear sweep (about 30 h of CPU across 6 rates)
 python scripts/diag_surface_tension.py
-python scripts/sph_audit.py --steps 50765     # single core, about 5 h
 python scripts/sph_sweep_parallel.py --max-workers 6
 
 # 6. SASA probe-point convergence, 40 conformers
@@ -149,9 +149,8 @@ The droplet solver is checked against analytic limits before any sweep data
 are used: permutation invariance, the six-criterion zero-shear gate over the
 full run, the Laplace law against radius (linear, with an effective tension of
 106.4% of nominal), and linear Couette profiles. Capillary numbers use the
-measured local shear rate across the channel centre. `sph_audit.py` writes the
-zero-shear gate to `outputs/sph/audits/` and takes about five hours for the
-full 50,765 steps used in the paper.
+measured local shear rate across the channel centre. `sph_audit.py` reruns the
+zero-shear gate over the full 50,765 steps.
 
 The exposure measurement is checked for sampling convergence: quadrupling the
 probe-point count from 480 to 1,920 moves motif rASA by less than 0.004 on
@@ -159,12 +158,13 @@ average, against ensemble standard deviations of 0.076 and 0.086.
 
 ## Scope and limits
 
-The droplet is two-dimensional, Newtonian and simulated at one resolution, so
-the stress threshold belongs to that geometry. The material parameters come
-from a PEG-containing full-length Tau condensate. The affine map is unrelaxed
-and the mutation panel is static packing on fixed backbones. The exposure
-percentages come from dilute single-chain sensitivity, which a dense condensate
-will modify through inter-chain excluded volume.
+The droplet is a two-dimensional prototype with Newtonian phases at one
+resolution, so its compliance of 8.7 sits above the 1.17 of unbounded
+three-dimensional Stokes flow and the reported stress is the floor of the
+geometric range. The material parameters come from a PEG-containing full-length
+Tau condensate. The affine map is unrelaxed and the mutation panel is static
+packing on fixed backbones. The exposure percentages come from dilute
+single-chain sensitivity.
 
 ## Layout
 
