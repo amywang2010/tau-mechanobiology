@@ -1,0 +1,8 @@
+# Runtime dependencies for preprocessing, the droplet solver, the analyses,
+# the figures and the test suite. Python 3.14; resolved versions in
+# requirements.lock.
+numpy>=2.5
+scipy>=1.18
+pandas>=3.0
+matplotlib>=3.8
+pytest>=8.0

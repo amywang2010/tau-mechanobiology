@@ -1,0 +1,1929 @@
+{
+  "archive": "data/PED00192_ensembles.tar.gz",
+  "n_models": 75,
+  "mutations": {
+    "wt": {
+      "VQIINK": {
+        "mean": 0.5856600084734696,
+        "sd": 0.07384486809693462
+      },
+      "VQIVYK": {
+        "mean": 0.598882750668835,
+        "sd": 0.0850585231959525
+      }
+    },
+    "P301L": {
+      "VQIINK": {
+        "mean": 0.5857023452588446,
+        "sd": 0.0738487900604419
+      },
+      "VQIVYK": {
+        "mean": 0.6002891819733648,
+        "sd": 0.08458389184048325
+      }
+    },
+    "dK280": {
+      "VQIINK": {
+        "mean": 0.5993790417257552,
+        "sd": 0.08232644784638442
+      },
+      "VQIVYK": {
+        "mean": 0.5993160881562183,
+        "sd": 0.08459322196102759
+      }
+    },
+    "delta_P301L_minus_wt": {
+      "VQIINK": 4.233678537501895e-05,
+      "VQIVYK": 0.001406431304529776
+    },
+    "delta_dK280_minus_wt": {
+      "VQIINK": 0.013719033252285628,
+      "VQIVYK": 0.0004333374873832785
+    }
+  },
+  "per_conformer": [
+    {
+      "conformer": 0,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6694577774159395,
+        "VQIVYK": 0.6671896916295849
+      },
+      "P301L": {
+        "VQIINK": 0.6694577774159395,
+        "VQIVYK": 0.6671896916295849
+      },
+      "dK280": {
+        "VQIINK": 0.6876466692372099,
+        "VQIVYK": 0.6671896916295849
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 128.1350923644157,
+        "res59_pdb_sasa_P301L": 109.0509641914089,
+        "res59_min_dist_to_VQIINK": 20.109389204587984,
+        "res59_min_dist_to_VQIVYK": 7.534314238698182,
+        "VQIINK_matched_275_279_rsa_wt": 0.6580551099483587,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6876466692372099,
+        "VQIINK_matched_delta": 0.029591559288851155
+      }
+    },
+    {
+      "conformer": 1,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5518756531130737,
+        "VQIVYK": 0.6226904825629573
+      },
+      "P301L": {
+        "VQIINK": 0.5518756531130737,
+        "VQIVYK": 0.6226904825629573
+      },
+      "dK280": {
+        "VQIINK": 0.5789321660206646,
+        "VQIVYK": 0.6226904825629573
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 113.71066604499902,
+        "res59_pdb_sasa_P301L": 125.22807196229394,
+        "res59_min_dist_to_VQIINK": 42.141741262135504,
+        "res59_min_dist_to_VQIVYK": 7.28438925348886,
+        "VQIINK_matched_275_279_rsa_wt": 0.5477031239708262,
+        "VQIINK_matched_275_279_rsa_dK280": 0.5789321660206646,
+        "VQIINK_matched_delta": 0.03122904204983834
+      }
+    },
+    {
+      "conformer": 2,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5093785696418917,
+        "VQIVYK": 0.5843198674092115
+      },
+      "P301L": {
+        "VQIINK": 0.5093785696418917,
+        "VQIVYK": 0.5843198674092115
+      },
+      "dK280": {
+        "VQIINK": 0.5620571718744046,
+        "VQIVYK": 0.5843198674092115
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 127.70783576352748,
+        "res59_pdb_sasa_P301L": 99.51727768531507,
+        "res59_min_dist_to_VQIINK": 51.123761422855225,
+        "res59_min_dist_to_VQIVYK": 6.393475100489716,
+        "VQIINK_matched_275_279_rsa_wt": 0.5325122382966446,
+        "VQIINK_matched_275_279_rsa_dK280": 0.5620571718744046,
+        "VQIINK_matched_delta": 0.029544933577760002
+      }
+    },
+    {
+      "conformer": 3,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6163569310842031,
+        "VQIVYK": 0.5875458778303869
+      },
+      "P301L": {
+        "VQIINK": 0.6163569310842031,
+        "VQIVYK": 0.5875458778303869
+      },
+      "dK280": {
+        "VQIINK": 0.6524474293095607,
+        "VQIVYK": 0.5875458778303869
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 123.98400127147238,
+        "res59_pdb_sasa_P301L": 101.69963738200879,
+        "res59_min_dist_to_VQIINK": 12.288915497623282,
+        "res59_min_dist_to_VQIVYK": 10.10123444935217,
+        "VQIINK_matched_275_279_rsa_wt": 0.6255403595120457,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6524474293095607,
+        "VQIINK_matched_delta": 0.026907069797515004
+      }
+    },
+    {
+      "conformer": 4,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6075092176541598,
+        "VQIVYK": 0.6344474789769192
+      },
+      "P301L": {
+        "VQIINK": 0.6075092176541598,
+        "VQIVYK": 0.6344474789769192
+      },
+      "dK280": {
+        "VQIINK": 0.6108006887199646,
+        "VQIVYK": 0.6344474789769192
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 126.21721549924607,
+        "res59_pdb_sasa_P301L": 110.75999059496175,
+        "res59_min_dist_to_VQIINK": 51.315073575803275,
+        "res59_min_dist_to_VQIVYK": 11.515238503701603,
+        "VQIINK_matched_275_279_rsa_wt": 0.5774483514096211,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6108006887199646,
+        "VQIINK_matched_delta": 0.03335233731034348
+      }
+    },
+    {
+      "conformer": 5,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6906712803809537,
+        "VQIVYK": 0.5517834205975701
+      },
+      "P301L": {
+        "VQIINK": 0.6906712803809537,
+        "VQIVYK": 0.5517834205975701
+      },
+      "dK280": {
+        "VQIINK": 0.7117153459086906,
+        "VQIVYK": 0.5517834205975701
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 69.41303153213784,
+        "res59_pdb_sasa_P301L": 65.08961099217572,
+        "res59_min_dist_to_VQIINK": 35.78672701489925,
+        "res59_min_dist_to_VQIVYK": 10.600108647399555,
+        "VQIINK_matched_275_279_rsa_wt": 0.6778939971929525,
+        "VQIINK_matched_275_279_rsa_dK280": 0.7117153459086906,
+        "VQIINK_matched_delta": 0.03382134871573805
+      }
+    },
+    {
+      "conformer": 6,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5026160266610608,
+        "VQIVYK": 0.6103367647723862
+      },
+      "P301L": {
+        "VQIINK": 0.5026160266610608,
+        "VQIVYK": 0.6103367647723862
+      },
+      "dK280": {
+        "VQIINK": 0.5230564252465475,
+        "VQIVYK": 0.6171730071374911
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 50.9398776804073,
+        "res59_pdb_sasa_P301L": 49.72512852101925,
+        "res59_min_dist_to_VQIINK": 7.539215016607181,
+        "res59_min_dist_to_VQIVYK": 10.451673970175264,
+        "VQIINK_matched_275_279_rsa_wt": 0.49415541934483453,
+        "VQIINK_matched_275_279_rsa_dK280": 0.5230564252465475,
+        "VQIINK_matched_delta": 0.02890100590171296
+      }
+    },
+    {
+      "conformer": 7,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5649343691934946,
+        "VQIVYK": 0.2995028807143283
+      },
+      "P301L": {
+        "VQIINK": 0.5649343691934946,
+        "VQIVYK": 0.2995028807143283
+      },
+      "dK280": {
+        "VQIINK": 0.5562759960068662,
+        "VQIVYK": 0.2995028807143283
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 138.33898530327534,
+        "res59_pdb_sasa_P301L": 118.80246778815162,
+        "res59_min_dist_to_VQIINK": 14.343003914720311,
+        "res59_min_dist_to_VQIVYK": 5.702013779011992,
+        "VQIINK_matched_275_279_rsa_wt": 0.5169726369424195,
+        "VQIINK_matched_275_279_rsa_dK280": 0.5562759960068662,
+        "VQIINK_matched_delta": 0.03930335906444671
+      }
+    },
+    {
+      "conformer": 8,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6502890404374128,
+        "VQIVYK": 0.5426385098153181
+      },
+      "P301L": {
+        "VQIINK": 0.6502890404374128,
+        "VQIVYK": 0.5385560340827344
+      },
+      "dK280": {
+        "VQIINK": 0.7168140744528196,
+        "VQIVYK": 0.5426385098153181
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 120.98482748484534,
+        "res59_pdb_sasa_P301L": 95.75155529121211,
+        "res59_min_dist_to_VQIINK": 34.62840594379166,
+        "res59_min_dist_to_VQIVYK": 4.356402605165631,
+        "VQIINK_matched_275_279_rsa_wt": 0.6527551451948843,
+        "VQIINK_matched_275_279_rsa_dK280": 0.7168140744528196,
+        "VQIINK_matched_delta": 0.06405892925793533
+      }
+    },
+    {
+      "conformer": 9,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.4590064260344528,
+        "VQIVYK": 0.6767236016811085
+      },
+      "P301L": {
+        "VQIINK": 0.4590064260344528,
+        "VQIVYK": 0.6767236016811085
+      },
+      "dK280": {
+        "VQIINK": 0.4245176150848768,
+        "VQIVYK": 0.6767236016811085
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 129.9153282014499,
+        "res59_pdb_sasa_P301L": 110.31597883325438,
+        "res59_min_dist_to_VQIINK": 35.796106507208556,
+        "res59_min_dist_to_VQIVYK": 10.150944409050481,
+        "VQIINK_matched_275_279_rsa_wt": 0.39487367274736285,
+        "VQIINK_matched_275_279_rsa_dK280": 0.4245176150848768,
+        "VQIINK_matched_delta": 0.02964394233751394
+      }
+    },
+    {
+      "conformer": 10,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6065775895288129,
+        "VQIVYK": 0.5738017572397632
+      },
+      "P301L": {
+        "VQIINK": 0.6065775895288129,
+        "VQIVYK": 0.5738017572397632
+      },
+      "dK280": {
+        "VQIINK": 0.6421521604487654,
+        "VQIVYK": 0.5738017572397632
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 108.84990226157916,
+        "res59_pdb_sasa_P301L": 87.13102504976172,
+        "res59_min_dist_to_VQIINK": 12.311820581012828,
+        "res59_min_dist_to_VQIVYK": 9.219452635319394,
+        "VQIINK_matched_275_279_rsa_wt": 0.6166745153086338,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6421521604487654,
+        "VQIINK_matched_delta": 0.025477645140131622
+      }
+    },
+    {
+      "conformer": 11,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6065100503805488,
+        "VQIVYK": 0.609025682144868
+      },
+      "P301L": {
+        "VQIINK": 0.6065100503805488,
+        "VQIVYK": 0.6159588521389973
+      },
+      "dK280": {
+        "VQIINK": 0.5973862183290646,
+        "VQIVYK": 0.609025682144868
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 98.97273495869284,
+        "res59_pdb_sasa_P301L": 91.64235210031666,
+        "res59_min_dist_to_VQIINK": 32.10217589748117,
+        "res59_min_dist_to_VQIVYK": 4.058351370668026,
+        "VQIINK_matched_275_279_rsa_wt": 0.5695837274972282,
+        "VQIINK_matched_275_279_rsa_dK280": 0.5973862183290646,
+        "VQIINK_matched_delta": 0.02780249083183639
+      }
+    },
+    {
+      "conformer": 12,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6632371401695482,
+        "VQIVYK": 0.5718282231470274
+      },
+      "P301L": {
+        "VQIINK": 0.6632371401695482,
+        "VQIVYK": 0.5719981107091988
+      },
+      "dK280": {
+        "VQIINK": 0.6567537732498698,
+        "VQIVYK": 0.5718282231470274
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 106.33662813870731,
+        "res59_pdb_sasa_P301L": 90.6454200315775,
+        "res59_min_dist_to_VQIINK": 36.065866735561656,
+        "res59_min_dist_to_VQIVYK": 4.76072406527017,
+        "VQIINK_matched_275_279_rsa_wt": 0.6231852740834294,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6567537732498698,
+        "VQIINK_matched_delta": 0.033568499166440446
+      }
+    },
+    {
+      "conformer": 13,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.7037116250888413,
+        "VQIVYK": 0.6522257405705242
+      },
+      "P301L": {
+        "VQIINK": 0.7037116250888413,
+        "VQIVYK": 0.6522257405705242
+      },
+      "dK280": {
+        "VQIINK": 0.7093919531371811,
+        "VQIVYK": 0.6522257405705242
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 86.42730829535759,
+        "res59_pdb_sasa_P301L": 84.21562706723039,
+        "res59_min_dist_to_VQIINK": 20.185622127308573,
+        "res59_min_dist_to_VQIVYK": 6.555161565826079,
+        "VQIINK_matched_275_279_rsa_wt": 0.6823903670478657,
+        "VQIINK_matched_275_279_rsa_dK280": 0.7093919531371811,
+        "VQIINK_matched_delta": 0.027001586089315355
+      }
+    },
+    {
+      "conformer": 14,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.3675881550194804,
+        "VQIVYK": 0.6231130503048578
+      },
+      "P301L": {
+        "VQIINK": 0.3675881550194804,
+        "VQIVYK": 0.6231130503048578
+      },
+      "dK280": {
+        "VQIINK": 0.3337960746479055,
+        "VQIVYK": 0.6231130503048578
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 121.09792482037456,
+        "res59_pdb_sasa_P301L": 103.37515346392334,
+        "res59_min_dist_to_VQIINK": 35.821256839186105,
+        "res59_min_dist_to_VQIVYK": 7.413011924103277,
+        "VQIINK_matched_275_279_rsa_wt": 0.30334034771279705,
+        "VQIINK_matched_275_279_rsa_dK280": 0.3337960746479055,
+        "VQIINK_matched_delta": 0.03045572693510845
+      }
+    },
+    {
+      "conformer": 15,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.7211937811646626,
+        "VQIVYK": 0.5557721691741371
+      },
+      "P301L": {
+        "VQIINK": 0.7211937811646626,
+        "VQIVYK": 0.5557721691741371
+      },
+      "dK280": {
+        "VQIINK": 0.7195027810731364,
+        "VQIVYK": 0.5557721691741371
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 138.75367553354923,
+        "res59_pdb_sasa_P301L": 116.29338245548458,
+        "res59_min_dist_to_VQIINK": 36.10627135793075,
+        "res59_min_dist_to_VQIVYK": 4.976602490855894,
+        "VQIINK_matched_275_279_rsa_wt": 0.6930811813198684,
+        "VQIINK_matched_275_279_rsa_dK280": 0.7195027810731364,
+        "VQIINK_matched_delta": 0.026421599753267966
+      }
+    },
+    {
+      "conformer": 16,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6247155946247019,
+        "VQIVYK": 0.7366353120652969
+      },
+      "P301L": {
+        "VQIINK": 0.6247155946247019,
+        "VQIVYK": 0.7366353120652969
+      },
+      "dK280": {
+        "VQIINK": 0.6100244517115321,
+        "VQIVYK": 0.7366353120652969
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 128.9393400837347,
+        "res59_pdb_sasa_P301L": 109.40282256861096,
+        "res59_min_dist_to_VQIINK": 49.2808525645305,
+        "res59_min_dist_to_VQIVYK": 9.67287345970369,
+        "VQIINK_matched_275_279_rsa_wt": 0.5831517514746716,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6100244517115321,
+        "VQIINK_matched_delta": 0.026872700236860503
+      }
+    },
+    {
+      "conformer": 17,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6806941880269491,
+        "VQIVYK": 0.6877242640600462
+      },
+      "P301L": {
+        "VQIINK": 0.6806941880269491,
+        "VQIVYK": 0.6877242640600462
+      },
+      "dK280": {
+        "VQIINK": 0.6953819710290684,
+        "VQIVYK": 0.6877242640600462
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 130.9798699620882,
+        "res59_pdb_sasa_P301L": 115.77397247009105,
+        "res59_min_dist_to_VQIINK": 40.63121709678515,
+        "res59_min_dist_to_VQIVYK": 7.705880365053479,
+        "VQIINK_matched_275_279_rsa_wt": 0.6584010216237565,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6953819710290684,
+        "VQIINK_matched_delta": 0.036980949405311936
+      }
+    },
+    {
+      "conformer": 18,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.48485186301110156,
+        "VQIVYK": 0.6568964885935362
+      },
+      "P301L": {
+        "VQIINK": 0.48485186301110156,
+        "VQIVYK": 0.6568964885935362
+      },
+      "dK280": {
+        "VQIINK": 0.5047243522548431,
+        "VQIVYK": 0.6568964885935362
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 132.21615212112275,
+        "res59_pdb_sasa_P301L": 115.08282208630132,
+        "res59_min_dist_to_VQIINK": 51.849438810862814,
+        "res59_min_dist_to_VQIVYK": 10.705710584300784,
+        "VQIINK_matched_275_279_rsa_wt": 0.4587177294174108,
+        "VQIINK_matched_275_279_rsa_dK280": 0.5047243522548431,
+        "VQIINK_matched_delta": 0.04600662283743234
+      }
+    },
+    {
+      "conformer": 19,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5553497955115513,
+        "VQIVYK": 0.5725418731570742
+      },
+      "P301L": {
+        "VQIINK": 0.5553497955115513,
+        "VQIVYK": 0.5848844443964251
+      },
+      "dK280": {
+        "VQIINK": 0.5226513037488238,
+        "VQIVYK": 0.5725418731570742
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 57.85975909871442,
+        "res59_pdb_sasa_P301L": 35.688492544780054,
+        "res59_min_dist_to_VQIINK": 31.645066845438087,
+        "res59_min_dist_to_VQIVYK": 3.1284371522930687,
+        "VQIINK_matched_275_279_rsa_wt": 0.4938581825022876,
+        "VQIINK_matched_275_279_rsa_dK280": 0.5226513037488238,
+        "VQIINK_matched_delta": 0.02879312124653627
+      }
+    },
+    {
+      "conformer": 20,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6219525317552922,
+        "VQIVYK": 0.5164464320279889
+      },
+      "P301L": {
+        "VQIINK": 0.6219525317552922,
+        "VQIVYK": 0.5242120788230761
+      },
+      "dK280": {
+        "VQIINK": 0.6304150265628324,
+        "VQIVYK": 0.5164464320279889
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 73.25775189150919,
+        "res59_pdb_sasa_P301L": 63.68636627357229,
+        "res59_min_dist_to_VQIINK": 51.65539936756063,
+        "res59_min_dist_to_VQIVYK": 3.304593762462559,
+        "VQIINK_matched_275_279_rsa_wt": 0.6042511985144744,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6304150265628324,
+        "VQIINK_matched_delta": 0.02616382804835804
+      }
+    },
+    {
+      "conformer": 21,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5120814281203759,
+        "VQIVYK": 0.49073449201422353
+      },
+      "P301L": {
+        "VQIINK": 0.5120814281203759,
+        "VQIVYK": 0.5047363330588248
+      },
+      "dK280": {
+        "VQIINK": 0.4712989048586099,
+        "VQIVYK": 0.49073449201422353
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 88.01067099276686,
+        "res59_pdb_sasa_P301L": 89.24217531297406,
+        "res59_min_dist_to_VQIINK": 35.93920965007019,
+        "res59_min_dist_to_VQIVYK": 3.774703450957428,
+        "VQIINK_matched_275_279_rsa_wt": 0.44492670044473454,
+        "VQIINK_matched_275_279_rsa_dK280": 0.4712989048586099,
+        "VQIINK_matched_delta": 0.02637220441387539
+      }
+    },
+    {
+      "conformer": 22,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.674253935534633,
+        "VQIVYK": 0.5832897406576504
+      },
+      "P301L": {
+        "VQIINK": 0.674253935534633,
+        "VQIVYK": 0.5832897406576504
+      },
+      "dK280": {
+        "VQIINK": 0.6836369155826427,
+        "VQIVYK": 0.5832897406576504
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 113.13922343128044,
+        "res59_pdb_sasa_P301L": 96.0950360880046,
+        "res59_min_dist_to_VQIINK": 19.51029427162162,
+        "res59_min_dist_to_VQIVYK": 6.012138843701715,
+        "VQIINK_matched_275_279_rsa_wt": 0.6581840314919889,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6836369155826427,
+        "VQIINK_matched_delta": 0.025452884090653827
+      }
+    },
+    {
+      "conformer": 23,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.62095287610592,
+        "VQIVYK": 0.6819194937893305
+      },
+      "P301L": {
+        "VQIINK": 0.62095287610592,
+        "VQIVYK": 0.6819194937893305
+      },
+      "dK280": {
+        "VQIINK": 0.6476778884293989,
+        "VQIVYK": 0.6819194937893305
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 124.93963448678622,
+        "res59_pdb_sasa_P301L": 107.13249827761672,
+        "res59_min_dist_to_VQIINK": 40.51138318613004,
+        "res59_min_dist_to_VQIVYK": 5.703281464972373,
+        "VQIINK_matched_275_279_rsa_wt": 0.6173643284777344,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6476778884293989,
+        "VQIINK_matched_delta": 0.030313559951664515
+      }
+    },
+    {
+      "conformer": 24,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5476257799304358,
+        "VQIVYK": 0.5347371827697095
+      },
+      "P301L": {
+        "VQIINK": 0.5476257799304358,
+        "VQIVYK": 0.5448922974338728
+      },
+      "dK280": {
+        "VQIINK": 0.5969561128912064,
+        "VQIVYK": 0.5347371827697095
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 85.86601040791624,
+        "res59_pdb_sasa_P301L": 73.6850084923974,
+        "res59_min_dist_to_VQIINK": 50.34771308647064,
+        "res59_min_dist_to_VQIVYK": 3.6995241718452614,
+        "VQIINK_matched_275_279_rsa_wt": 0.5653738880311836,
+        "VQIINK_matched_275_279_rsa_dK280": 0.5969561128912064,
+        "VQIINK_matched_delta": 0.03158222486002282
+      }
+    },
+    {
+      "conformer": 25,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.43881096743688824,
+        "VQIVYK": 0.5639521731974367
+      },
+      "P301L": {
+        "VQIINK": 0.43881096743688824,
+        "VQIVYK": 0.575555160577226
+      },
+      "dK280": {
+        "VQIINK": 0.42417741324903135,
+        "VQIVYK": 0.5639521731974367
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 68.36105614211391,
+        "res59_pdb_sasa_P301L": 50.93568889020252,
+        "res59_min_dist_to_VQIINK": 19.81748816192869,
+        "res59_min_dist_to_VQIVYK": 3.306043197151434,
+        "VQIINK_matched_275_279_rsa_wt": 0.3957623789777932,
+        "VQIINK_matched_275_279_rsa_dK280": 0.42417741324903135,
+        "VQIINK_matched_delta": 0.02841503427123815
+      }
+    },
+    {
+      "conformer": 26,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5902654453714661,
+        "VQIVYK": 0.655817029087039
+      },
+      "P301L": {
+        "VQIINK": 0.5902654453714661,
+        "VQIVYK": 0.655817029087039
+      },
+      "dK280": {
+        "VQIINK": 0.643579798985024,
+        "VQIVYK": 0.655817029087039
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 130.50175883012002,
+        "res59_pdb_sasa_P301L": 108.53574299622018,
+        "res59_min_dist_to_VQIINK": 44.590624529915466,
+        "res59_min_dist_to_VQIVYK": 6.949221340359919,
+        "VQIINK_matched_275_279_rsa_wt": 0.5844484869044237,
+        "VQIINK_matched_275_279_rsa_dK280": 0.643579798985024,
+        "VQIINK_matched_delta": 0.059131312080600296
+      }
+    },
+    {
+      "conformer": 27,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5502085355381926,
+        "VQIVYK": 0.7067018016579293
+      },
+      "P301L": {
+        "VQIINK": 0.5502085355381926,
+        "VQIVYK": 0.7067018016579293
+      },
+      "dK280": {
+        "VQIINK": 0.5116914018089507,
+        "VQIVYK": 0.7067018016579293
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 129.0817589506974,
+        "res59_pdb_sasa_P301L": 109.68766030253644,
+        "res59_min_dist_to_VQIINK": 42.25450912448745,
+        "res59_min_dist_to_VQIVYK": 9.786805003918268,
+        "VQIINK_matched_275_279_rsa_wt": 0.48285963661477477,
+        "VQIINK_matched_275_279_rsa_dK280": 0.5116914018089507,
+        "VQIINK_matched_delta": 0.028831765194175907
+      }
+    },
+    {
+      "conformer": 28,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6533407319548638,
+        "VQIVYK": 0.6861842189763353
+      },
+      "P301L": {
+        "VQIINK": 0.6533407319548638,
+        "VQIVYK": 0.6861842189763353
+      },
+      "dK280": {
+        "VQIINK": 0.6633456016264577,
+        "VQIVYK": 0.6861842189763353
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 130.34258480233814,
+        "res59_pdb_sasa_P301L": 113.67957736769786,
+        "res59_min_dist_to_VQIINK": 24.07874236479651,
+        "res59_min_dist_to_VQIVYK": 12.037624482513657,
+        "VQIINK_matched_275_279_rsa_wt": 0.6340678826595489,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6633456016264577,
+        "VQIINK_matched_delta": 0.029277718966908783
+      }
+    },
+    {
+      "conformer": 29,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5672380057966291,
+        "VQIVYK": 0.5703007061182971
+      },
+      "P301L": {
+        "VQIINK": 0.5672380057966291,
+        "VQIVYK": 0.5703007061182971
+      },
+      "dK280": {
+        "VQIINK": 0.599754527694116,
+        "VQIVYK": 0.5703007061182971
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 128.7508445245193,
+        "res59_pdb_sasa_P301L": 108.66140670236376,
+        "res59_min_dist_to_VQIINK": 24.644017663975117,
+        "res59_min_dist_to_VQIVYK": 10.516830465678503,
+        "VQIINK_matched_275_279_rsa_wt": 0.5766667753243497,
+        "VQIINK_matched_275_279_rsa_dK280": 0.599754527694116,
+        "VQIINK_matched_delta": 0.023087752369766235
+      }
+    },
+    {
+      "conformer": 30,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6879144984394987,
+        "VQIVYK": 0.7002139937597082
+      },
+      "P301L": {
+        "VQIINK": 0.6879144984394987,
+        "VQIVYK": 0.7002139937597082
+      },
+      "dK280": {
+        "VQIINK": 0.6824508287328935,
+        "VQIVYK": 0.7002139937597082
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 128.62995865720305,
+        "res59_pdb_sasa_P301L": 114.98647991159122,
+        "res59_min_dist_to_VQIINK": 51.29564148553267,
+        "res59_min_dist_to_VQIVYK": 10.508361990050098,
+        "VQIINK_matched_275_279_rsa_wt": 0.654766147625567,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6824508287328935,
+        "VQIINK_matched_delta": 0.02768468110732658
+      }
+    },
+    {
+      "conformer": 31,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5688774900338734,
+        "VQIVYK": 0.6613902277021296
+      },
+      "P301L": {
+        "VQIINK": 0.5688774900338734,
+        "VQIVYK": 0.6613902277021296
+      },
+      "dK280": {
+        "VQIINK": 0.5744650057093956,
+        "VQIVYK": 0.6613902277021296
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 120.37745290515132,
+        "res59_pdb_sasa_P301L": 107.7314952769012,
+        "res59_min_dist_to_VQIINK": 53.18732847438677,
+        "res59_min_dist_to_VQIVYK": 6.261225731005339,
+        "VQIINK_matched_275_279_rsa_wt": 0.5516565060199485,
+        "VQIINK_matched_275_279_rsa_dK280": 0.5744650057093956,
+        "VQIINK_matched_delta": 0.022808499689447093
+      }
+    },
+    {
+      "conformer": 32,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6543536948036673,
+        "VQIVYK": 0.6713508963383998
+      },
+      "P301L": {
+        "VQIINK": 0.6543536948036673,
+        "VQIVYK": 0.6811034772551277
+      },
+      "dK280": {
+        "VQIINK": 0.6997919853614113,
+        "VQIVYK": 0.6713508963383998
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 101.56559609545562,
+        "res59_pdb_sasa_P301L": 92.55969715516488,
+        "res59_min_dist_to_VQIINK": 44.37784414972742,
+        "res59_min_dist_to_VQIVYK": 5.432191937232264,
+        "VQIINK_matched_275_279_rsa_wt": 0.6451427919294348,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6997919853614113,
+        "VQIINK_matched_delta": 0.054649193431976495
+      }
+    },
+    {
+      "conformer": 33,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5618472509943997,
+        "VQIVYK": 0.4035776195886318
+      },
+      "P301L": {
+        "VQIINK": 0.5618472509943997,
+        "VQIVYK": 0.4035776195886318
+      },
+      "dK280": {
+        "VQIINK": 0.6268385800739774,
+        "VQIVYK": 0.41922710989686934
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 133.12453054693884,
+        "res59_pdb_sasa_P301L": 117.99822006883264,
+        "res59_min_dist_to_VQIINK": 18.1216390284665,
+        "res59_min_dist_to_VQIVYK": 11.851453046616122,
+        "VQIINK_matched_275_279_rsa_wt": 0.5842454034920905,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6268385800739774,
+        "VQIINK_matched_delta": 0.04259317658188688
+      }
+    },
+    {
+      "conformer": 34,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6046443151300722,
+        "VQIVYK": 0.638341478790083
+      },
+      "P301L": {
+        "VQIINK": 0.6046443151300722,
+        "VQIVYK": 0.6455314328580688
+      },
+      "dK280": {
+        "VQIINK": 0.5941248665374068,
+        "VQIVYK": 0.638341478790083
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 77.08211734847917,
+        "res59_pdb_sasa_P301L": 60.01279726397463,
+        "res59_min_dist_to_VQIINK": 15.427892844461311,
+        "res59_min_dist_to_VQIVYK": 3.779558779664641,
+        "VQIINK_matched_275_279_rsa_wt": 0.566596942030325,
+        "VQIINK_matched_275_279_rsa_dK280": 0.5941248665374068,
+        "VQIINK_matched_delta": 0.027527924507081858
+      }
+    },
+    {
+      "conformer": 35,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5088061479152145,
+        "VQIVYK": 0.5998105065830731
+      },
+      "P301L": {
+        "VQIINK": 0.5088061479152145,
+        "VQIVYK": 0.5998105065830731
+      },
+      "dK280": {
+        "VQIINK": 0.48969703008797294,
+        "VQIVYK": 0.5998105065830731
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 127.01249658953296,
+        "res59_pdb_sasa_P301L": 108.8038255693265,
+        "res59_min_dist_to_VQIINK": 36.54173415505843,
+        "res59_min_dist_to_VQIVYK": 6.871202264230803,
+        "VQIINK_matched_275_279_rsa_wt": 0.4585221692325341,
+        "VQIINK_matched_275_279_rsa_dK280": 0.48969703008797294,
+        "VQIINK_matched_delta": 0.031174860855438857
+      }
+    },
+    {
+      "conformer": 36,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6402671811501706,
+        "VQIVYK": 0.6762622073950503
+      },
+      "P301L": {
+        "VQIINK": 0.6402671811501706,
+        "VQIVYK": 0.6762622073950503
+      },
+      "dK280": {
+        "VQIINK": 0.6512894504603467,
+        "VQIVYK": 0.6762622073950503
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 128.80588784580408,
+        "res59_pdb_sasa_P301L": 110.98199647581544,
+        "res59_min_dist_to_VQIINK": 51.76480521895623,
+        "res59_min_dist_to_VQIVYK": 7.473327592229821,
+        "VQIINK_matched_275_279_rsa_wt": 0.6217801295047625,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6512894504603467,
+        "VQIINK_matched_delta": 0.02950932095558423
+      }
+    },
+    {
+      "conformer": 37,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5272486229036805,
+        "VQIVYK": 0.6484921893590045
+      },
+      "P301L": {
+        "VQIINK": 0.5272486229036805,
+        "VQIVYK": 0.6484921893590045
+      },
+      "dK280": {
+        "VQIINK": 0.5539205954935504,
+        "VQIVYK": 0.6484921893590045
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 118.57627311709317,
+        "res59_pdb_sasa_P301L": 101.62423915832264,
+        "res59_min_dist_to_VQIINK": 39.41352280745541,
+        "res59_min_dist_to_VQIVYK": 7.412660431792571,
+        "VQIINK_matched_275_279_rsa_wt": 0.5447782923594114,
+        "VQIINK_matched_275_279_rsa_dK280": 0.5539205954935504,
+        "VQIINK_matched_delta": 0.009142303134138996
+      }
+    },
+    {
+      "conformer": 38,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.7047086586391306,
+        "VQIVYK": 0.6764460022620299
+      },
+      "P301L": {
+        "VQIINK": 0.7047086586391306,
+        "VQIVYK": 0.6897205453884504
+      },
+      "dK280": {
+        "VQIINK": 0.7179922603117175,
+        "VQIVYK": 0.6764460022620299
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 55.52778105189349,
+        "res59_pdb_sasa_P301L": 80.49179257517528,
+        "res59_min_dist_to_VQIINK": 38.094792786122454,
+        "res59_min_dist_to_VQIVYK": 3.8917305949124,
+        "VQIINK_matched_275_279_rsa_wt": 0.6895474579882628,
+        "VQIINK_matched_275_279_rsa_dK280": 0.7179922603117175,
+        "VQIINK_matched_delta": 0.0284448023234547
+      }
+    },
+    {
+      "conformer": 39,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5483299839998776,
+        "VQIVYK": 0.5379979362932125
+      },
+      "P301L": {
+        "VQIINK": 0.5483299839998776,
+        "VQIVYK": 0.5379979362932125
+      },
+      "dK280": {
+        "VQIINK": 0.579668311304652,
+        "VQIVYK": 0.5379979362932125
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 124.78824899079137,
+        "res59_pdb_sasa_P301L": 102.53739542296607,
+        "res59_min_dist_to_VQIINK": 9.749132257147316,
+        "res59_min_dist_to_VQIVYK": 9.484719898020305,
+        "VQIINK_matched_275_279_rsa_wt": 0.525183376458241,
+        "VQIINK_matched_275_279_rsa_dK280": 0.579668311304652,
+        "VQIINK_matched_delta": 0.05448493484641104
+      }
+    },
+    {
+      "conformer": 40,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5725049799529752,
+        "VQIVYK": 0.623426005338873
+      },
+      "P301L": {
+        "VQIINK": 0.5725049799529752,
+        "VQIVYK": 0.620477550643118
+      },
+      "dK280": {
+        "VQIINK": 0.6048555228601289,
+        "VQIVYK": 0.623426005338873
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 106.4958021664892,
+        "res59_pdb_sasa_P301L": 97.61137814213726,
+        "res59_min_dist_to_VQIINK": 42.49624308133211,
+        "res59_min_dist_to_VQIVYK": 3.8114634033315107,
+        "VQIINK_matched_275_279_rsa_wt": 0.5564080723976005,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6048555228601289,
+        "VQIINK_matched_delta": 0.04844745046252841
+      }
+    },
+    {
+      "conformer": 41,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5892875217478125,
+        "VQIVYK": 0.4839544310056088
+      },
+      "P301L": {
+        "VQIINK": 0.5892875217478125,
+        "VQIVYK": 0.4839544310056088
+      },
+      "dK280": {
+        "VQIINK": 0.6722181238741138,
+        "VQIVYK": 0.4839544310056088
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 128.2362123779531,
+        "res59_pdb_sasa_P301L": 108.66140670236376,
+        "res59_min_dist_to_VQIINK": 38.255481634296025,
+        "res59_min_dist_to_VQIVYK": 6.125293193173521,
+        "VQIINK_matched_275_279_rsa_wt": 0.6182240320418141,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6722181238741138,
+        "VQIINK_matched_delta": 0.05399409183229975
+      }
+    },
+    {
+      "conformer": 42,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5880164863959937,
+        "VQIVYK": 0.6220150500336225
+      },
+      "P301L": {
+        "VQIINK": 0.5880164863959937,
+        "VQIVYK": 0.6220150500336225
+      },
+      "dK280": {
+        "VQIINK": 0.562542088489627,
+        "VQIVYK": 0.6220150500336225
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 121.58801327433459,
+        "res59_pdb_sasa_P301L": 103.95739530238865,
+        "res59_min_dist_to_VQIINK": 32.11488385820672,
+        "res59_min_dist_to_VQIVYK": 7.433470795981663,
+        "VQIINK_matched_275_279_rsa_wt": 0.5346080972189727,
+        "VQIINK_matched_275_279_rsa_dK280": 0.562542088489627,
+        "VQIINK_matched_delta": 0.027933991270654213
+      }
+    },
+    {
+      "conformer": 43,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.4784411765864763,
+        "VQIVYK": 0.47500328653648816
+      },
+      "P301L": {
+        "VQIINK": 0.4784411765864763,
+        "VQIVYK": 0.47140830950249524
+      },
+      "dK280": {
+        "VQIINK": 0.49367714819174513,
+        "VQIVYK": 0.47500328653648816
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 106.39945999177912,
+        "res59_pdb_sasa_P301L": 79.88860678568605,
+        "res59_min_dist_to_VQIINK": 15.596850879367013,
+        "res59_min_dist_to_VQIVYK": 3.224745348989064,
+        "VQIINK_matched_275_279_rsa_wt": 0.47611859889229696,
+        "VQIINK_matched_275_279_rsa_dK280": 0.49367714819174513,
+        "VQIINK_matched_delta": 0.017558549299448167
+      }
+    },
+    {
+      "conformer": 44,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.4340089219047932,
+        "VQIVYK": 0.5847179332179145
+      },
+      "P301L": {
+        "VQIINK": 0.4340089219047932,
+        "VQIVYK": 0.5847179332179145
+      },
+      "dK280": {
+        "VQIINK": 0.4172071130782361,
+        "VQIVYK": 0.5847179332179145
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 137.48447210149894,
+        "res59_pdb_sasa_P301L": 134.7156817761351,
+        "res59_min_dist_to_VQIINK": 37.07563260640853,
+        "res59_min_dist_to_VQIVYK": 9.257888213830423,
+        "VQIINK_matched_275_279_rsa_wt": 0.38963068736373285,
+        "VQIINK_matched_275_279_rsa_dK280": 0.4172071130782361,
+        "VQIINK_matched_delta": 0.02757642571450325
+      }
+    },
+    {
+      "conformer": 45,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5856309445357768,
+        "VQIVYK": 0.5960193761784768
+      },
+      "P301L": {
+        "VQIINK": 0.5856309445357768,
+        "VQIVYK": 0.6007822645331578
+      },
+      "dK280": {
+        "VQIINK": 0.6320299709945056,
+        "VQIVYK": 0.5960193761784768
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 89.00760306150603,
+        "res59_pdb_sasa_P301L": 78.72412310875544,
+        "res59_min_dist_to_VQIINK": 26.78165741432441,
+        "res59_min_dist_to_VQIVYK": 3.956065830922089,
+        "VQIINK_matched_275_279_rsa_wt": 0.5714803263997883,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6320299709945056,
+        "VQIINK_matched_delta": 0.060549644594717345
+      }
+    },
+    {
+      "conformer": 46,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.4053360963446882,
+        "VQIVYK": 0.5137177681042886
+      },
+      "P301L": {
+        "VQIINK": 0.4053360963446882,
+        "VQIVYK": 0.5094263294435823
+      },
+      "dK280": {
+        "VQIINK": 0.4111239620475885,
+        "VQIVYK": 0.5137177681042886
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 119.22553559883505,
+        "res59_pdb_sasa_P301L": 89.30081837584106,
+        "res59_min_dist_to_VQIINK": 32.97890503111317,
+        "res59_min_dist_to_VQIVYK": 4.605681038325072,
+        "VQIINK_matched_275_279_rsa_wt": 0.4047784819117224,
+        "VQIINK_matched_275_279_rsa_dK280": 0.4111239620475885,
+        "VQIINK_matched_delta": 0.006345480135866111
+      }
+    },
+    {
+      "conformer": 47,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5927067998094327,
+        "VQIVYK": 0.33447481894978975
+      },
+      "P301L": {
+        "VQIINK": 0.5927067998094327,
+        "VQIVYK": 0.33765209389030915
+      },
+      "dK280": {
+        "VQIINK": 0.5944804315269303,
+        "VQIVYK": 0.33447481894978975
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 57.231440567996465,
+        "res59_pdb_sasa_P301L": 50.797458813444564,
+        "res59_min_dist_to_VQIINK": 20.292819138136547,
+        "res59_min_dist_to_VQIVYK": 4.051223108596101,
+        "VQIINK_matched_275_279_rsa_wt": 0.5705033667752247,
+        "VQIINK_matched_275_279_rsa_dK280": 0.5944804315269303,
+        "VQIINK_matched_delta": 0.02397706475170558
+      }
+    },
+    {
+      "conformer": 48,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5790696095288359,
+        "VQIVYK": 0.5270745100266736
+      },
+      "P301L": {
+        "VQIINK": 0.5790696095288359,
+        "VQIVYK": 0.5270745100266736
+      },
+      "dK280": {
+        "VQIINK": 0.5843499229260537,
+        "VQIVYK": 0.5270745100266736
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 86.0963938691795,
+        "res59_pdb_sasa_P301L": 77.59314975346311,
+        "res59_min_dist_to_VQIINK": 46.04392564736375,
+        "res59_min_dist_to_VQIVYK": 9.690920479971593,
+        "VQIINK_matched_275_279_rsa_wt": 0.5444445622517773,
+        "VQIINK_matched_275_279_rsa_dK280": 0.5843499229260537,
+        "VQIINK_matched_delta": 0.03990536067427641
+      }
+    },
+    {
+      "conformer": 49,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5969397952279498,
+        "VQIVYK": 0.6170457664781227
+      },
+      "P301L": {
+        "VQIINK": 0.5969397952279498,
+        "VQIVYK": 0.6170457664781227
+      },
+      "dK280": {
+        "VQIINK": 0.5831349584767261,
+        "VQIVYK": 0.6170457664781227
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 54.80613103942514,
+        "res59_pdb_sasa_P301L": 54.94854990638788,
+        "res59_min_dist_to_VQIINK": 46.332434853688596,
+        "res59_min_dist_to_VQIVYK": 6.395970023714972,
+        "VQIINK_matched_275_279_rsa_wt": 0.5549239389516328,
+        "VQIINK_matched_275_279_rsa_dK280": 0.5831349584767261,
+        "VQIINK_matched_delta": 0.028211019525093306
+      }
+    },
+    {
+      "conformer": 50,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5827134178856264,
+        "VQIVYK": 0.6653173105242792
+      },
+      "P301L": {
+        "VQIINK": 0.5827134178856264,
+        "VQIVYK": 0.6653173105242792
+      },
+      "dK280": {
+        "VQIINK": 0.600589553318012,
+        "VQIVYK": 0.6653173105242792
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 122.73993058065084,
+        "res59_pdb_sasa_P301L": 103.04423903774521,
+        "res59_min_dist_to_VQIINK": 48.39362382585494,
+        "res59_min_dist_to_VQIVYK": 7.13236986749793,
+        "VQIINK_matched_275_279_rsa_wt": 0.557236866828212,
+        "VQIINK_matched_275_279_rsa_dK280": 0.600589553318012,
+        "VQIINK_matched_delta": 0.04335268648979995
+      }
+    },
+    {
+      "conformer": 51,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6195110277917045,
+        "VQIVYK": 0.6615167665804195
+      },
+      "P301L": {
+        "VQIINK": 0.6195110277917045,
+        "VQIVYK": 0.6615167665804195
+      },
+      "dK280": {
+        "VQIINK": 0.5926399406032942,
+        "VQIVYK": 0.6615167665804195
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 131.2683074375959,
+        "res59_pdb_sasa_P301L": 111.16211445462125,
+        "res59_min_dist_to_VQIINK": 26.84148842041337,
+        "res59_min_dist_to_VQIVYK": 7.005102941400711,
+        "VQIINK_matched_275_279_rsa_wt": 0.5641518710156649,
+        "VQIINK_matched_275_279_rsa_dK280": 0.5926399406032942,
+        "VQIINK_matched_delta": 0.028488069587629283
+      }
+    },
+    {
+      "conformer": 52,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5909345148194022,
+        "VQIVYK": 0.38728491269705007
+      },
+      "P301L": {
+        "VQIINK": 0.5941097737225227,
+        "VQIVYK": 0.3891058950040738
+      },
+      "dK280": {
+        "VQIINK": 0.6022655477637431,
+        "VQIVYK": 0.38728491269705007
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 92.28742579185376,
+        "res59_pdb_sasa_P301L": 72.41580506034713,
+        "res59_min_dist_to_VQIINK": 5.559392666826183,
+        "res59_min_dist_to_VQIVYK": 3.2361254052937865,
+        "VQIINK_matched_275_279_rsa_wt": 0.566422392196017,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6022655477637431,
+        "VQIINK_matched_delta": 0.035843155567726104
+      }
+    },
+    {
+      "conformer": 53,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5698639626472493,
+        "VQIVYK": 0.5818056594562684
+      },
+      "P301L": {
+        "VQIINK": 0.5698639626472493,
+        "VQIVYK": 0.5818056594562684
+      },
+      "dK280": {
+        "VQIINK": 0.5917423292092361,
+        "VQIVYK": 0.5918202383366772
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 111.90051962790875,
+        "res59_pdb_sasa_P301L": 89.13326676764962,
+        "res59_min_dist_to_VQIINK": 9.020199892421868,
+        "res59_min_dist_to_VQIVYK": 8.614883603298649,
+        "VQIINK_matched_275_279_rsa_wt": 0.5657909120243148,
+        "VQIINK_matched_275_279_rsa_dK280": 0.5917423292092361,
+        "VQIINK_matched_delta": 0.025951417184921333
+      }
+    },
+    {
+      "conformer": 54,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6469011242050299,
+        "VQIVYK": 0.7128026145952875
+      },
+      "P301L": {
+        "VQIINK": 0.6469011242050299,
+        "VQIVYK": 0.7128026145952875
+      },
+      "dK280": {
+        "VQIINK": 0.6560670981374405,
+        "VQIVYK": 0.7128026145952875
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 119.45231931851606,
+        "res59_pdb_sasa_P301L": 106.67592014529502,
+        "res59_min_dist_to_VQIINK": 47.69269704904931,
+        "res59_min_dist_to_VQIVYK": 11.255070055677093,
+        "VQIINK_matched_275_279_rsa_wt": 0.6333767111005983,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6560670981374405,
+        "VQIINK_matched_delta": 0.02269038703684212
+      }
+    },
+    {
+      "conformer": 55,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5878141038631354,
+        "VQIVYK": 0.6613466283546392
+      },
+      "P301L": {
+        "VQIINK": 0.5878141038631354,
+        "VQIVYK": 0.6613466283546392
+      },
+      "dK280": {
+        "VQIINK": 0.6285512086651797,
+        "VQIVYK": 0.6613466283546392
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 122.12417842054724,
+        "res59_pdb_sasa_P301L": 106.43715910362218,
+        "res59_min_dist_to_VQIINK": 34.282234986915235,
+        "res59_min_dist_to_VQIVYK": 7.63811516938109,
+        "VQIINK_matched_275_279_rsa_wt": 0.5781705988791475,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6285512086651797,
+        "VQIINK_matched_delta": 0.050380609786032204
+      }
+    },
+    {
+      "conformer": 56,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5608743166987843,
+        "VQIVYK": 0.4771825612267592
+      },
+      "P301L": {
+        "VQIINK": 0.5608743166987843,
+        "VQIVYK": 0.4822365499268537
+      },
+      "dK280": {
+        "VQIINK": 0.6076332968230191,
+        "VQIVYK": 0.4771825612267592
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 85.0114972061398,
+        "res59_pdb_sasa_P301L": 76.58365131410957,
+        "res59_min_dist_to_VQIINK": 44.113202371965166,
+        "res59_min_dist_to_VQIVYK": 3.9088373973751467,
+        "VQIINK_matched_275_279_rsa_wt": 0.5460994398683581,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6076332968230191,
+        "VQIINK_matched_delta": 0.06153385695466107
+      }
+    },
+    {
+      "conformer": 57,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.603176303715452,
+        "VQIVYK": 0.6926836798001492
+      },
+      "P301L": {
+        "VQIINK": 0.603176303715452,
+        "VQIVYK": 0.6926836798001492
+      },
+      "dK280": {
+        "VQIINK": 0.5880074066586242,
+        "VQIVYK": 0.6926836798001492
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 124.38671417975442,
+        "res59_pdb_sasa_P301L": 107.42990238215657,
+        "res59_min_dist_to_VQIINK": 51.373217493628026,
+        "res59_min_dist_to_VQIVYK": 6.476762223066401,
+        "VQIINK_matched_275_279_rsa_wt": 0.5580318722083222,
+        "VQIINK_matched_275_279_rsa_dK280": 0.5880074066586242,
+        "VQIINK_matched_delta": 0.029975534450301988
+      }
+    },
+    {
+      "conformer": 58,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6592168267026824,
+        "VQIVYK": 0.6723522796830376
+      },
+      "P301L": {
+        "VQIINK": 0.6592168267026824,
+        "VQIVYK": 0.6723522796830376
+      },
+      "dK280": {
+        "VQIINK": 0.700947725763408,
+        "VQIVYK": 0.6723522796830376
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 123.95467974003887,
+        "res59_pdb_sasa_P301L": 108.10848639533197,
+        "res59_min_dist_to_VQIINK": 36.85800120433738,
+        "res59_min_dist_to_VQIVYK": 8.26050127196856,
+        "VQIINK_matched_275_279_rsa_wt": 0.666787738875086,
+        "VQIINK_matched_275_279_rsa_dK280": 0.700947725763408,
+        "VQIINK_matched_delta": 0.034159986888322
+      }
+    },
+    {
+      "conformer": 59,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6153753939586354,
+        "VQIVYK": 0.5332224365567951
+      },
+      "P301L": {
+        "VQIINK": 0.6153753939586354,
+        "VQIVYK": 0.5403348747471558
+      },
+      "dK280": {
+        "VQIINK": 0.6618053638476074,
+        "VQIVYK": 0.5332224365567951
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 102.71332461156709,
+        "res59_pdb_sasa_P301L": 79.80483098159033,
+        "res59_min_dist_to_VQIINK": 37.96835447466647,
+        "res59_min_dist_to_VQIVYK": 3.910253577956446,
+        "VQIINK_matched_275_279_rsa_wt": 0.6074676353587728,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6618053638476074,
+        "VQIINK_matched_delta": 0.05433772848883456
+      }
+    },
+    {
+      "conformer": 60,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6878852789762577,
+        "VQIVYK": 0.6230802454635082
+      },
+      "P301L": {
+        "VQIINK": 0.6878852789762577,
+        "VQIVYK": 0.6189717002818019
+      },
+      "dK280": {
+        "VQIINK": 0.7143412512554466,
+        "VQIVYK": 0.6230802454635082
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 111.81556572656791,
+        "res59_pdb_sasa_P301L": 80.60907870090931,
+        "res59_min_dist_to_VQIINK": 34.17558751029194,
+        "res59_min_dist_to_VQIVYK": 4.712026866845141,
+        "VQIINK_matched_275_279_rsa_wt": 0.6786030839550328,
+        "VQIINK_matched_275_279_rsa_dK280": 0.7143412512554466,
+        "VQIINK_matched_delta": 0.03573816730041379
+      }
+    },
+    {
+      "conformer": 61,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5435163249291994,
+        "VQIVYK": 0.6763575470180482
+      },
+      "P301L": {
+        "VQIINK": 0.5435163249291994,
+        "VQIVYK": 0.6763575470180482
+      },
+      "dK280": {
+        "VQIINK": 0.536333129156257,
+        "VQIVYK": 0.6763575470180482
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 127.9465968052003,
+        "res59_pdb_sasa_P301L": 106.91049239676306,
+        "res59_min_dist_to_VQIINK": 45.29543687367675,
+        "res59_min_dist_to_VQIVYK": 10.724471346311562,
+        "VQIINK_matched_275_279_rsa_wt": 0.506795077396063,
+        "VQIINK_matched_275_279_rsa_dK280": 0.536333129156257,
+        "VQIINK_matched_delta": 0.029538051760193973
+      }
+    },
+    {
+      "conformer": 62,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6781128791413696,
+        "VQIVYK": 0.5952222997195208
+      },
+      "P301L": {
+        "VQIINK": 0.6781128791413696,
+        "VQIVYK": 0.5952222997195208
+      },
+      "dK280": {
+        "VQIINK": 0.7073310964320009,
+        "VQIVYK": 0.5952222997195208
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 141.81568117324804,
+        "res59_pdb_sasa_P301L": 126.80724586949842,
+        "res59_min_dist_to_VQIINK": 41.50606545632979,
+        "res59_min_dist_to_VQIVYK": 12.010547819049377,
+        "VQIINK_matched_275_279_rsa_wt": 0.6752582773064713,
+        "VQIINK_matched_275_279_rsa_dK280": 0.7073310964320009,
+        "VQIINK_matched_delta": 0.03207281912552962
+      }
+    },
+    {
+      "conformer": 63,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.498343147731701,
+        "VQIVYK": 0.6460662742238009
+      },
+      "P301L": {
+        "VQIINK": 0.498343147731701,
+        "VQIVYK": 0.6460662742238009
+      },
+      "dK280": {
+        "VQIINK": 0.5264962651848972,
+        "VQIVYK": 0.6460662742238009
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 111.56842710448552,
+        "res59_pdb_sasa_P301L": 94.7085465302203,
+        "res59_min_dist_to_VQIINK": 36.53996826462223,
+        "res59_min_dist_to_VQIVYK": 9.228283377798991,
+        "VQIINK_matched_275_279_rsa_wt": 0.48506652944400896,
+        "VQIINK_matched_275_279_rsa_dK280": 0.5264962651848972,
+        "VQIINK_matched_delta": 0.04142973574088826
+      }
+    },
+    {
+      "conformer": 64,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5330233115265947,
+        "VQIVYK": 0.6394576917351819
+      },
+      "P301L": {
+        "VQIINK": 0.5330233115265947,
+        "VQIVYK": 0.6399988892474043
+      },
+      "dK280": {
+        "VQIINK": 0.5087372162144166,
+        "VQIVYK": 0.6394576917351819
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 92.36282401553991,
+        "res59_pdb_sasa_P301L": 83.71716103286082,
+        "res59_min_dist_to_VQIINK": 18.58724708977409,
+        "res59_min_dist_to_VQIVYK": 5.950026468955513,
+        "VQIINK_matched_275_279_rsa_wt": 0.48522407510725846,
+        "VQIINK_matched_275_279_rsa_dK280": 0.5087372162144166,
+        "VQIINK_matched_delta": 0.02351314110715813
+      }
+    },
+    {
+      "conformer": 65,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.48603140163594327,
+        "VQIVYK": 0.6100531721021786
+      },
+      "P301L": {
+        "VQIINK": 0.48603140163594327,
+        "VQIVYK": 0.6100531721021786
+      },
+      "dK280": {
+        "VQIINK": 0.5234951905190857,
+        "VQIVYK": 0.6100531721021786
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 121.74299851191168,
+        "res59_pdb_sasa_P301L": 97.6323220931612,
+        "res59_min_dist_to_VQIINK": 18.899650365758273,
+        "res59_min_dist_to_VQIVYK": 10.16014529762003,
+        "VQIINK_matched_275_279_rsa_wt": 0.5023959723197743,
+        "VQIINK_matched_275_279_rsa_dK280": 0.5234951905190857,
+        "VQIINK_matched_delta": 0.021099218199311376
+      }
+    },
+    {
+      "conformer": 66,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6060230371549119,
+        "VQIVYK": 0.5260164841449528
+      },
+      "P301L": {
+        "VQIINK": 0.6060230371549119,
+        "VQIVYK": 0.5377988576812814
+      },
+      "dK280": {
+        "VQIINK": 0.6390161307610341,
+        "VQIVYK": 0.5260164841449528
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 67.3096698007125,
+        "res59_pdb_sasa_P301L": 67.71179366037201,
+        "res59_min_dist_to_VQIINK": 41.44213429878491,
+        "res59_min_dist_to_VQIVYK": 3.4305304606031175,
+        "VQIINK_matched_275_279_rsa_wt": 0.6019119874165482,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6390161307610341,
+        "VQIINK_matched_delta": 0.037104143344485974
+      }
+    },
+    {
+      "conformer": 67,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5208142833734729,
+        "VQIVYK": 0.5023701248555955
+      },
+      "P301L": {
+        "VQIINK": 0.5208142833734729,
+        "VQIVYK": 0.5023701248555955
+      },
+      "dK280": {
+        "VQIINK": 0.5098181003486093,
+        "VQIVYK": 0.5023701248555955
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 120.2517891990077,
+        "res59_pdb_sasa_P301L": 104.20034513426626,
+        "res59_min_dist_to_VQIINK": 8.573349371272265,
+        "res59_min_dist_to_VQIVYK": 7.37524201244258,
+        "VQIINK_matched_275_279_rsa_wt": 0.4730609456332962,
+        "VQIINK_matched_275_279_rsa_dK280": 0.5098181003486093,
+        "VQIINK_matched_delta": 0.0367571547153131
+      }
+    },
+    {
+      "conformer": 68,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.622217432013651,
+        "VQIVYK": 0.6603359568618737
+      },
+      "P301L": {
+        "VQIINK": 0.622217432013651,
+        "VQIVYK": 0.6603359568618737
+      },
+      "dK280": {
+        "VQIINK": 0.6146398628953917,
+        "VQIVYK": 0.6603359568618737
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 100.94565514514724,
+        "res59_pdb_sasa_P301L": 77.21196984482754,
+        "res59_min_dist_to_VQIINK": 37.7547317236524,
+        "res59_min_dist_to_VQIVYK": 5.9748331185334855,
+        "VQIINK_matched_275_279_rsa_wt": 0.5863686966391528,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6146398628953917,
+        "VQIINK_matched_delta": 0.028271166256238933
+      }
+    },
+    {
+      "conformer": 69,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6456622465247522,
+        "VQIVYK": 0.6695065994622897
+      },
+      "P301L": {
+        "VQIINK": 0.6456622465247522,
+        "VQIVYK": 0.6695065994622897
+      },
+      "dK280": {
+        "VQIINK": 0.6210525266320917,
+        "VQIVYK": 0.6695065994622897
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 127.94659680520033,
+        "res59_pdb_sasa_P301L": 113.26488713742403,
+        "res59_min_dist_to_VQIINK": 20.015908915227868,
+        "res59_min_dist_to_VQIVYK": 10.065664484942785,
+        "VQIINK_matched_275_279_rsa_wt": 0.5945428221675008,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6210525266320917,
+        "VQIINK_matched_delta": 0.02650970446459089
+      }
+    },
+    {
+      "conformer": 70,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6467934291623871,
+        "VQIVYK": 0.6283368710285161
+      },
+      "P301L": {
+        "VQIINK": 0.6467934291623871,
+        "VQIVYK": 0.6283368710285161
+      },
+      "dK280": {
+        "VQIINK": 0.6776985618324051,
+        "VQIVYK": 0.6283368710285161
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 111.22075751748825,
+        "res59_pdb_sasa_P301L": 95.56724852220151,
+        "res59_min_dist_to_VQIINK": 49.19397158297386,
+        "res59_min_dist_to_VQIVYK": 5.147676559066973,
+        "VQIINK_matched_275_279_rsa_wt": 0.6405839611647223,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6776985618324051,
+        "VQIINK_matched_delta": 0.037114600667682796
+      }
+    },
+    {
+      "conformer": 71,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6440075335884307,
+        "VQIVYK": 0.6976913207573349
+      },
+      "P301L": {
+        "VQIINK": 0.6440075335884307,
+        "VQIVYK": 0.6976913207573349
+      },
+      "dK280": {
+        "VQIINK": 0.6377261707803256,
+        "VQIVYK": 0.6976913207573349
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 127.26801279202492,
+        "res59_pdb_sasa_P301L": 107.99957785000751,
+        "res59_min_dist_to_VQIINK": 10.24027699430866,
+        "res59_min_dist_to_VQIVYK": 8.783474205110824,
+        "VQIINK_matched_275_279_rsa_wt": 0.610398073864791,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6377261707803256,
+        "VQIINK_matched_delta": 0.027328096915534617
+      }
+    },
+    {
+      "conformer": 72,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.5569887910699917,
+        "VQIVYK": 0.5878815369217772
+      },
+      "P301L": {
+        "VQIINK": 0.5569887910699917,
+        "VQIVYK": 0.5878815369217772
+      },
+      "dK280": {
+        "VQIINK": 0.6026922711723296,
+        "VQIVYK": 0.5878815369217772
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 102.63373759767615,
+        "res59_pdb_sasa_P301L": 87.1980456930383,
+        "res59_min_dist_to_VQIINK": 44.052599071427025,
+        "res59_min_dist_to_VQIVYK": 6.78896084050622,
+        "VQIINK_matched_275_279_rsa_wt": 0.5501259973540271,
+        "VQIINK_matched_275_279_rsa_dK280": 0.6026922711723296,
+        "VQIINK_matched_delta": 0.05256627381830248
+      }
+    },
+    {
+      "conformer": 73,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.6854117821962448,
+        "VQIVYK": 0.5583758876506767
+      },
+      "P301L": {
+        "VQIINK": 0.6854117821962448,
+        "VQIVYK": 0.5554446864634935
+      },
+      "dK280": {
+        "VQIINK": 0.7040898119755901,
+        "VQIVYK": 0.5583758876506767
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 127.34458911295617,
+        "res59_pdb_sasa_P301L": 105.13025655972885,
+        "res59_min_dist_to_VQIINK": 21.936908649935702,
+        "res59_min_dist_to_VQIVYK": 4.873816691209464,
+        "VQIINK_matched_275_279_rsa_wt": 0.6718964813068007,
+        "VQIINK_matched_275_279_rsa_dK280": 0.7040898119755901,
+        "VQIINK_matched_delta": 0.03219333066878938
+      }
+    },
+    {
+      "conformer": 74,
+      "n_res": 130,
+      "wt": {
+        "VQIINK": 0.49109327646575096,
+        "VQIVYK": 0.6517810280586628
+      },
+      "P301L": {
+        "VQIINK": 0.49109327646575096,
+        "VQIVYK": 0.6517810280586628
+      },
+      "dK280": {
+        "VQIINK": 0.5852907037631435,
+        "VQIVYK": 0.6517810280586628
+      },
+      "audit": {
+        "res59_pdb_sasa_wt": 134.17532783971768,
+        "res59_pdb_sasa_P301L": 113.77173075220315,
+        "res59_min_dist_to_VQIINK": 45.49623225549269,
+        "res59_min_dist_to_VQIVYK": 10.239706140251918,
+        "VQIINK_matched_275_279_rsa_wt": 0.5611501937997354,
+        "VQIINK_matched_275_279_rsa_dK280": 0.5852907037631435,
+        "VQIINK_matched_delta": 0.024140509963408108
+      }
+    }
+  ],
+  "scope_note": "Conformationally-fixed (no re-sampling) SASA analysis of the WT ensemble under single-site mutation; does NOT measure mutant conformational redistribution. Complements mutant-MD follow-up.",
+  "audit_summary": {
+    "res59_sasa_changed_P301L": false,
+    "res59_min_dist_to_VQIINK_median": 36.10627135793075,
+    "res59_min_dist_to_VQIVYK_median": 6.949221340359919,
+    "VQIINK_matched_275_279_delta_mean": 0.03331961433823882,
+    "note": "matched delta isolates the exposure change of the SURVIVING VQIINK residues (275-279) from the composition effect of deleting K280 from the 275-280 average"
+  }
+}

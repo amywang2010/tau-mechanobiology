@@ -1,0 +1,44 @@
+# Python virtual environment (machine-specific, reproducible via requirements.txt)
+.venv/
+.venv_lock/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Editors / IDEs / OS
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+
+# Agent tooling
+.agents/
+
+# Stray local archives (the tracked data/*.tar.gz is handled by .gitattributes/LFS)
+*.zip
+*.7z
+*.rar
+
+# Local working material (development diagnostics, phase notes, superseded drafts)
+internal/
+
+# Build products
+manuscript/build/
+*.aux
+*.log
+*.out
+*.synctex.gz
+
+# Machine-local convenience files (not part of the study)
+PED Files.zip
+PED Files.code-workspace
+
+# Mentor review package and local LaTeX sources (derived bundles, not part of
+# the reproducibility record)
+mentor_package/
+manuscript/
