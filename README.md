@@ -149,14 +149,14 @@ The droplet solver is checked against analytic limits before any sweep data
 are used: permutation invariance, the six-criterion zero-shear gate over the
 full run, the Laplace law against radius (linear, with an effective tension of
 106.4% of nominal), and linear Couette profiles. Capillary numbers use the
-measured local shear rate across the channel centre. `sph_audit.py` reruns the
-zero-shear gate over the full 50,765 steps.
+measured local shear rate across the channel centre. `sph_audit.py`
+regenerates the gate record.
 
 The exposure measurement is checked for sampling convergence: quadrupling the
 probe-point count from 480 to 1,920 moves motif rASA by less than 0.004 on
 average, against ensemble standard deviations of 0.076 and 0.086.
 
-## Scope and limits
+## Model assumptions
 
 The droplet is a two-dimensional prototype with Newtonian phases at one
 resolution, so its compliance of 8.7 sits above the 1.17 of unbounded
