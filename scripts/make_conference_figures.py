@@ -185,16 +185,16 @@ def fig2():
     geo = [by_key[(a, 0.500)] for a in ap]
     aff05 = [100 * aff["experiment_A_affine"]["0.50"]["motifs"][a]["measured_mean"]
              / ped["aprs"][a]["motif_rsa_sd"] for a in ap]
-    con25 = [100 * 0.25 * abs(ped["aprs"][a]["rg_adjusted_engagement_coef"])
+    # contact disruption as a rate, per 0.1 of motif engagement relieved
+    con10 = [100 * 0.10 * abs(ped["aprs"][a]["rg_adjusted_engagement_coef"])
              / ped["aprs"][a]["motif_rsa_sd"] for a in ap]
-    con25_raw = [100 * 0.25 * ped["aprs"][a]["stratified_gap"]
-                 / ped["aprs"][a]["motif_rsa_sd"] for a in ap]
     x = np.arange(2)
     w = 0.26
     ax[2].bar(x - w, geo, w, color="C0", label="extension, regression")
     ax[2].bar(x, aff05, w, color="C0", alpha=0.45,
               label="extension, affine coords")
-    ax[2].bar(x + w, con25, w, color="C3", label="contacts, adjusted")
+    ax[2].bar(x + w, con10, w, color="C3",
+              label="contacts, per 0.1 engagement")
     ax[2].set_xticks(x)
     ax[2].set_xticklabels(ap)
     ax[2].set_ylabel("gain (% of ensemble SD)")

@@ -13,7 +13,9 @@ accessibility is RECOMPUTED from the transformed heavy atoms with the same
 Shrake-Rupley protocol as the ensemble stage.  The measured exposure response
 is compared with the equilibrium-regression prediction of the manuscript.  The
 transformation is not relaxed, so the script also counts the heavy-atom
-clashes it creates, which bounds the immediate-affine result.
+clashes it creates and repeats the motif average with every clash-bearing
+residue removed, which attributes the response to surface geometry instead of
+to artificial proximity.
 
 Experiment B -- contact dose-response and threshold sensitivity
 ---------------------------------------------------------------
@@ -47,6 +49,7 @@ from pathlib import Path
 
 import numpy as np
 from scipy.spatial import cKDTree
+from scipy.stats import spearmanr
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
@@ -118,13 +121,24 @@ def rg(coords, masses=None):
     return float(np.sqrt(((x ** 2).sum(axis=1) * w).sum()))
 
 
-def clash_count(coords, resseq, cutoff=2.0, min_sep=3):
+def clash_pairs(coords, resseq, cutoff=2.0, min_sep=3):
     """Heavy-atom pairs closer than ``cutoff`` and >= ``min_sep`` apart in sequence."""
     tree = cKDTree(coords)
     pairs = tree.query_pairs(cutoff, output_type="ndarray")
     if len(pairs) == 0:
-        return 0
-    return int((np.abs(resseq[pairs[:, 0]] - resseq[pairs[:, 1]]) >= min_sep).sum())
+        return np.empty((0, 2), dtype=np.int64)
+    keep = np.abs(resseq[pairs[:, 0]] - resseq[pairs[:, 1]]) >= min_sep
+    return pairs[keep]
+
+
+def clash_count(coords, resseq, cutoff=2.0, min_sep=3):
+    return int(len(clash_pairs(coords, resseq, cutoff, min_sep)))
+
+
+def clash_residues(coords, resseq, cutoff=2.0, min_sep=3):
+    """Residues with at least one atom in a sub-``cutoff`` pair."""
+    pairs = clash_pairs(coords, resseq, cutoff, min_sep)
+    return {int(r) for r in resseq[pairs.ravel()]}
 
 
 # --------------------------------------------------------------------------
@@ -152,9 +166,17 @@ def rsa(coords, elems, atom_res, seq1):
     return res / ref
 
 
-def motif_mean(rsa_vec, uniq, lo, hi):
+def motif_mean(rsa_vec, uniq, lo, hi, exclude=()):
     m = (uniq >= lo) & (uniq <= hi)
-    return float(rsa_vec[m].mean())
+    if exclude:
+        m = m & ~np.isin(uniq, list(exclude))
+    return float(rsa_vec[m].mean()) if m.any() else float("nan")
+
+
+def motif_clash_residues(uniq, lo, hi, clash_res):
+    """Motif residues that carry a clash, as a set of sequence numbers."""
+    return {int(r) for r in uniq[(uniq >= lo) & (uniq <= hi)]
+            if int(r) in clash_res}
 
 
 # --------------------------------------------------------------------------
@@ -233,21 +255,28 @@ def analyse_model(model, k):
      uniq, seq1, atom_res) = residue_arrays(names, resnames, resseqs, elems, coords)
 
     base = rsa(coords, elems, atom_res, seq1)
-    row = {"i": k, "rg": rg(coords),
-           "base": {m: motif_mean(base, uniq, lo, hi)
-                    for m, (lo, hi) in AGGREGATION_PRONE_MOTIFS.items()},
-           "affine": {}}
+    base_bad = clash_residues(coords, resseqs)
+    row = {"i": k, "rg": rg(coords), "base": {}, "base_excl": {},
+           "base_clash_res": {}, "affine": {}}
+    for m, (lo, hi) in AGGREGATION_PRONE_MOTIFS.items():
+        bad = motif_clash_residues(uniq, lo, hi, base_bad)
+        row["base"][m] = motif_mean(base, uniq, lo, hi)
+        row["base_clash_res"][m] = len(bad)
+        row["base_excl"][m] = motif_mean(base, uniq, lo, hi, bad)
     row["base_clashes"] = clash_count(coords, resseqs)
 
     for D in DEFORMATIONS:
         moved = affine(D, coords)
         new = rsa(moved, elems, atom_res, seq1)
-        row["affine"][f"{D:.2f}"] = {
-            "rg": rg(moved),
-            **{m: motif_mean(new, uniq, lo, hi)
-               for m, (lo, hi) in AGGREGATION_PRONE_MOTIFS.items()},
-            "clashes": clash_count(moved, resseqs),
-        }
+        bad_all = clash_residues(moved, resseqs)
+        block = {"rg": rg(moved), "clashes": clash_count(moved, resseqs),
+                 "excl": {}, "clash_res": {}}
+        for m, (lo, hi) in AGGREGATION_PRONE_MOTIFS.items():
+            bad = motif_clash_residues(uniq, lo, hi, bad_all)
+            block[m] = motif_mean(new, uniq, lo, hi)
+            block["clash_res"][m] = len(bad)
+            block["excl"][m] = motif_mean(new, uniq, lo, hi, bad)
+        row["affine"][f"{D:.2f}"] = block
 
     # contacts at three cutoffs, on the undeformed structure
     row["contacts"] = {f"{c:.0f}": motif_contacts(coords, resseqs, names,
@@ -320,14 +349,24 @@ def main():
     agg_a = {}
     for D in DEFORMATIONS:
         key = f"{D:.2f}"
-        block = {"D": D, "motifs": {}, "clash_base": float(np.mean([r["base_clashes"] for r in per_conformer])),
-                 "clash_affine": float(np.mean([r["affine"][key]["clashes"] for r in per_conformer]))}
+        clashes = np.array([r["affine"][key]["clashes"] for r in per_conformer])
+        block = {"D": D, "motifs": {},
+                 "clash_base": float(np.mean([r["base_clashes"] for r in per_conformer])),
+                 "clash_affine": float(clashes.mean()),
+                 "clash_median": float(np.median(clashes)),
+                 "clash_iqr": [float(np.percentile(clashes, 25)),
+                               float(np.percentile(clashes, 75))],
+                 "clash_max": int(clashes.max()),
+                 "clash_zero_fraction": float((clashes == 0).mean())}
         # exact affine dRg/Rg for this D
         u = np.log((1 + D) / (1 - D))
         kin_exact = float(np.sqrt((np.exp(4 * u / 3) + 2 * np.exp(-2 * u / 3)) / 3) - 1)
         block["dRg_over_Rg_exact"] = kin_exact
         for m in AGGREGATION_PRONE_MOTIFS:
             meas = np.array([r["affine"][key][m] - r["base"][m] for r in per_conformer])
+            excl = np.array([r["affine"][key]["excl"][m] - r["base_excl"][m]
+                             for r in per_conformer])
+            nbad = np.array([r["affine"][key]["clash_res"][m] for r in per_conformer])
             rg_i = np.array([r["rg"] for r in per_conformer])
             pred_quad = (8 / 9) * D ** 2 * slopes[m] * rg_i
             pred_exact = kin_exact * slopes[m] * rg_i
@@ -343,6 +382,12 @@ def main():
                 "ratio_measured_over_quadratic": float(meas.mean() / pred_quad.mean()),
                 "ratio_measured_over_exact": float(meas.mean() / pred_exact.mean()),
                 "corr_measured_predicted": float(np.corrcoef(meas, pred_quad)[0, 1]),
+                "measured_mean_excluding_clashes": float(np.nanmean(excl)),
+                "measured_median_excluding_clashes": float(np.nanmedian(excl)),
+                "corr_clash_count_vs_change": float(np.corrcoef(clashes, meas)[0, 1]),
+                "spearman_clash_count_vs_change": float(spearmanr(clashes, meas).statistic),
+                "n_conformers_with_motif_clash": int((nbad > 0).sum()),
+                "clash_motif_residues_mean": float(nbad.mean()),
             }
         agg_a[key] = block
 
@@ -437,7 +482,8 @@ def main():
     print("\n== Experiment A: affine deformation, rASA recomputed")
     for key, b in agg_a.items():
         print(f"  D={key}: dRg/Rg exact={b['dRg_over_Rg_exact']:.3f}  "
-              f"clashes {b['clash_base']:.1f} -> {b['clash_affine']:.1f}")
+              f"clashes {b['clash_base']:.1f} -> {b['clash_affine']:.1f} "
+              f"(median {b['clash_median']:.0f}, max {b['clash_max']})")
         for m, s in b["motifs"].items():
             print(f"    {m:6s} measured {s['measured_mean']:+.4f} "
                   f"(med {s['measured_median']:+.4f}, "
@@ -445,7 +491,10 @@ def main():
                   f"vs quad pred {s['predicted_quadratic_mean']:+.4f} "
                   f"ratio {s['ratio_measured_over_quadratic']:.2f}; "
                   f"exact pred {s['predicted_exact_mean']:+.4f} "
-                  f"ratio {s['ratio_measured_over_exact']:.2f}")
+                  f"ratio {s['ratio_measured_over_exact']:.2f}; "
+                  f"excl clashes {s['measured_median_excluding_clashes']:+.4f} "
+                  f"({s['n_conformers_with_motif_clash']} conformers, "
+                  f"rho {s['spearman_clash_count_vs_change']:+.2f})")
 
     print("\n== Experiment B: contact dose-response")
     for cutoff, b in agg_b.items():
